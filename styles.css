@@ -366,10 +366,10 @@ img { max-width: 100%; display: block; }
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 48px;
+  min-height: 52px;
   border-radius: 14px;
   border: none;
-  font-size: 1rem;
+  font-size: 1.25rem;
   font-weight: 800;
   color: #fff;
   cursor: pointer;
