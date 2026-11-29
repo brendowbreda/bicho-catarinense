@@ -127,13 +127,13 @@ function openView(view) {
     const headerColors = {
       jogos: "var(--blue)",
       "apostar-bicho": "var(--blue)",
-      "bichos-lista": "var(--blue)",
+      "bichos-lista": "#C0392B",
       "roleta-menu": "#C0392B",
       roletinha: "#B8860B",
       "roleta-wheel": "#C0392B",
       bingo: "#4A2078",
       raspadinha: "#C0392B",
-      cotacoes: "#B8860B",
+      cotacoes: "var(--green)",
     };
     const whiteHeaders = ['notificacoes','configuracoes','config-pessoal','config-acesso','config-endereco'];
     const backBtn = subHeader.querySelector('.sub-header-back');
