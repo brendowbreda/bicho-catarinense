@@ -126,6 +126,8 @@ function openView(view) {
 
     const headerColors = {
       carteira: "var(--green)",
+      recarga: "var(--green)",
+      saque: "#C0392B",
       jogos: "var(--blue)",
       "apostar-bicho": "var(--blue)",
       "bichos-lista": "#C0392B",
