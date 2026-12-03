@@ -58,10 +58,12 @@ function showPage(page) {
 }
 
 function openView(view) {
-  if (state.currentView !== "home" && state.currentView !== view) {
-    state.viewHistory.push(state.currentView);
-  } else if (state.currentView === "home") {
-    state.viewHistory = [];
+  if (!_goingBack) {
+    if (state.currentView !== "home" && state.currentView !== view) {
+      state.viewHistory.push(state.currentView);
+    } else if (state.currentView === "home") {
+      state.viewHistory = [];
+    }
   }
 
   document.querySelectorAll("#app-content > div").forEach((v) => v.classList.add("hidden"));
@@ -159,12 +161,17 @@ function openView(view) {
 
 function goHome() {
   state.viewHistory = [];
+  _goingBack = true;
   openView("home");
+  _goingBack = false;
 }
 
+var _goingBack = false;
 function goBack() {
   if (state.viewHistory.length > 0) {
+    _goingBack = true;
     openView(state.viewHistory.pop());
+    _goingBack = false;
   } else {
     goHome();
   }
