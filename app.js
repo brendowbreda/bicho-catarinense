@@ -125,6 +125,7 @@ function openView(view) {
     titleEl.textContent = titles[view] || view;
 
     const headerColors = {
+      carteira: "var(--green)",
       jogos: "var(--blue)",
       "apostar-bicho": "var(--blue)",
       "bichos-lista": "#C0392B",
