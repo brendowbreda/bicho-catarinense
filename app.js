@@ -83,6 +83,7 @@ function openView(view) {
   if (view === "notificacoes") renderNotifications();
   if (view === "configuracoes") loadConfigSummary();
   if (view === "config-pessoal") loadConfigPessoal();
+  if (view === "saque") fillPixKey();
 
   const mainHeader = document.getElementById("main-header");
   const subHeader = document.getElementById("sub-header");
@@ -200,6 +201,23 @@ function initForms() {
     toast("Instruções enviadas por WhatsApp!", "success");
     setTimeout(() => showPage("login"), 1500);
   });
+
+  document.getElementById("pix-key-type").addEventListener("change", fillPixKey);
+}
+
+function fillPixKey() {
+  var sel = document.getElementById("pix-key-type").value;
+  var input = document.getElementById("withdraw-pix-key");
+  var u = state.user || {};
+  if (sel === "CPF") {
+    input.value = u.cpf || "";
+  } else if (sel === "E-mail") {
+    input.value = u.email || "";
+  } else if (sel === "Celular") {
+    input.value = u.whatsapp || "";
+  } else {
+    input.value = "";
+  }
 }
 
 function logout() {
@@ -928,7 +946,9 @@ function regSubmit() {
   if (senha !== confirmVal) { toast("As senhas não coincidem", "error"); return; }
   const cpf = document.getElementById("reg-cpf").value;
   const nome = document.getElementById("reg-nome").value || "Jogador";
-  state.user = { cpf: formatCPF(cpf), name: nome };
+  const wpp = document.getElementById("reg-whatsapp").value.replace(/\D/g, "");
+  const email = document.getElementById("reg-email").value.trim();
+  state.user = { cpf: formatCPF(cpf), name: nome, whatsapp: wpp, email: email };
   state.balance = 0;
   saveState();
   showPage("app");
