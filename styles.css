@@ -1373,6 +1373,8 @@ img { max-width: 100%; display: block; }
 .slot-frame-img {
   width: 100%;
   display: block;
+  position: relative;
+  z-index: 2;
   pointer-events: none;
 }
 .slot-reels-area {
@@ -1393,7 +1395,7 @@ img { max-width: 100%; display: block; }
   left: 15%;
   right: 15%;
   height: 7%;
-  z-index: 5;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: center;
