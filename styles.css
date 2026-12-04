@@ -1373,8 +1373,6 @@ img { max-width: 100%; display: block; }
 .slot-frame-img {
   width: 100%;
   display: block;
-  position: relative;
-  z-index: 2;
   pointer-events: none;
 }
 .slot-reels-area {
@@ -1391,10 +1389,10 @@ img { max-width: 100%; display: block; }
 }
 .slot-bet-bar {
   position: absolute;
-  bottom: 7%;
+  bottom: 9%;
   left: 15%;
   right: 15%;
-  height: 10%;
+  height: 7%;
   z-index: 5;
   display: flex;
   align-items: center;
