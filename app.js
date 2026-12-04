@@ -83,7 +83,11 @@ function openView(view) {
   if (view === "notificacoes") renderNotifications();
   if (view === "configuracoes") loadConfigSummary();
   if (view === "config-pessoal") loadConfigPessoal();
-  if (view === "saque") fillPixKey();
+  if (view === "saque") {
+    fillPixKey();
+    var avEl = document.getElementById("withdraw-available-amount");
+    if (avEl) avEl.textContent = "R$ " + formatMoney(state.balance);
+  }
 
   const mainHeader = document.getElementById("main-header");
   const subHeader = document.getElementById("sub-header");
@@ -320,7 +324,8 @@ function toggleDepositHistory() {
 }
 
 function confirmWithdraw() {
-  const amount = parseFloat(document.getElementById("withdraw-amount").value);
+  const raw = document.getElementById("withdraw-amount").value.replace(/\./g, "").replace(",", ".");
+  const amount = parseFloat(raw);
   const key = document.getElementById("withdraw-pix-key").value;
   if (!key) { toast("Informe a chave PIX", "error"); return; }
   if (!amount || amount < 1) { toast("Valor mínimo: R$ 1,00", "error"); return; }

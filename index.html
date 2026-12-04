@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=132">
+  <link rel="stylesheet" href="styles.css?v=133">
 </head>
 <body>
 
@@ -512,8 +512,10 @@
             </div>
             <input class="form-input-light" type="text" id="withdraw-pix-key" placeholder="Informe a chave PIX">
           </div>
-          <div style="padding:0 1rem 0.5rem;">
-            <input class="form-input-light" type="number" id="withdraw-amount" placeholder="Valor do saque (R$)" min="1" step="0.01" inputmode="decimal" style="margin-bottom:0.75rem;">
+          <div class="withdraw-amount-card">
+            <div class="withdraw-amount-label">Valor do saque (R$)</div>
+            <div class="withdraw-available">Disponível para saque: <strong id="withdraw-available-amount">R$ 0,00</strong></div>
+            <input class="form-input-light" type="text" id="withdraw-amount" placeholder="0,00" inputmode="decimal" style="margin-bottom:0.75rem;">
             <button class="btn btn-red" onclick="confirmWithdraw()">Avançar</button>
           </div>
           <button class="history-link" onclick="toast('Histórico em breve','info')">Histórico de saques</button>
@@ -1062,6 +1064,6 @@
 </div><!-- /app-viewport -->
 
 <script src="config.js?v=6"></script>
-<script src="app.js?v=65"></script>
+<script src="app.js?v=66"></script>
 </body>
 </html>

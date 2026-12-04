@@ -1196,6 +1196,26 @@ img { max-width: 100%; display: block; }
   margin-bottom: 0.75rem;
 }
 
+.withdraw-amount-card {
+  background: #fff;
+  border-radius: var(--radius);
+  margin: 0 1rem 0.75rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+}
+
+.withdraw-amount-label {
+  font-size: 0.8125rem;
+  color: var(--fg-muted);
+  margin-bottom: 0.25rem;
+}
+
+.withdraw-available {
+  font-size: 1.125rem;
+  color: var(--green);
+  margin-bottom: 0.75rem;
+}
+
 .select-wrap {
   position: relative;
   margin-bottom: 0.75rem;
