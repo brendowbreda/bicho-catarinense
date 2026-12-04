@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=133">
+  <link rel="stylesheet" href="styles.css?v=134">
 </head>
 <body>
 
@@ -440,8 +440,9 @@
               </div>
             </div>
             <div class="slot-bet-bar" id="slot-bet-bar">
-              <span onclick="document.getElementById('como-jogar-modal').classList.add('show')">Como jogar?</span>
-              <span onclick="document.getElementById('slots-tabela-modal').classList.add('show')">Ver tabela</span>
+              <button class="slot-bar-minus" onclick="adjustRoletinha(-0.50)">−</button>
+              <div class="slot-bar-value">R$ <span id="slot-bar-amount">1,00</span></div>
+              <button class="slot-bar-plus" onclick="adjustRoletinha(0.50)">+</button>
             </div>
           </div>
           <div class="bet-buttons">
@@ -451,18 +452,8 @@
           <div class="bet-buttons" style="grid-template-columns:1fr;margin-top:0;">
             <button class="bet-btn-dourado" id="btn-bc" onclick="selectSlotsBet('bc')">DOURADO</button>
           </div>
-          <div class="bet-amount-section">
-            <div class="bet-amount-label">Valor da aposta</div>
-            <div class="bet-amount-row">
-              <button class="minus-btn" onclick="adjustRoletinha(-0.50)">−</button>
-              <div class="bet-input-wrap">
-                <span class="currency-inside">R$</span>
-                <input type="number" id="roletinha-amount" value="1.00" min="0.10" max="1000" step="0.50" inputmode="decimal" oninput="updateSlotsGanha()">
-              </div>
-              <button class="plus-btn" onclick="adjustRoletinha(0.50)">+</button>
-            </div>
-            <div class="slots-ganha" id="slots-ganha">Ganha R$ 2,00</div>
-          </div>
+          <input type="hidden" id="roletinha-amount" value="1.00">
+          <div class="slots-ganha" id="slots-ganha" style="text-align:center;margin:0.5rem 1rem;">Ganha R$ 2,00</div>
           <button class="slots-girar-btn" id="slots-girar-btn" onclick="girarSlots()">GIRAR</button>
         </div>
 
@@ -1064,6 +1055,6 @@
 </div><!-- /app-viewport -->
 
 <script src="config.js?v=6"></script>
-<script src="app.js?v=66"></script>
+<script src="app.js?v=67"></script>
 </body>
 </html>

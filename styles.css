@@ -1401,12 +1401,29 @@ img { max-width: 100%; display: block; }
   justify-content: center;
   gap: 1.5rem;
 }
-.slot-bet-bar span {
+.slot-bar-minus,
+.slot-bar-plus {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.25rem;
+  font-weight: 800;
   color: #fff;
-  font-size: 0.875rem;
-  font-weight: 700;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.slot-bar-minus { background: #C0392B; }
+.slot-bar-plus { background: var(--green); }
+.slot-bar-value {
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 800;
   text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  white-space: nowrap;
 }
 
 .carousel-frame {

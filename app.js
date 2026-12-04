@@ -584,7 +584,13 @@ function adjustRoletinha(delta) {
   let val = parseFloat(el.value) || 1;
   val = Math.max(0.10, Math.min(1000, val + delta));
   el.value = val.toFixed(2);
+  updateSlotBarAmount(val);
   updateSlotsGanha();
+}
+
+function updateSlotBarAmount(val) {
+  var barEl = document.getElementById("slot-bar-amount");
+  if (barEl) barEl.textContent = formatMoney(val);
 }
 
 function renderSlotsTabela() {
