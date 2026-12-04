@@ -590,7 +590,7 @@ function adjustRoletinha(delta) {
 
 function updateSlotBarAmount(val) {
   var barEl = document.getElementById("slot-bar-amount");
-  if (barEl) barEl.textContent = formatMoney(val);
+  if (barEl) barEl.textContent = "R$ " + formatMoney(val);
 }
 
 function renderSlotsTabela() {

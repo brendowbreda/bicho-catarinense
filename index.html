@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=135">
+  <link rel="stylesheet" href="styles.css?v=136">
 </head>
 <body>
 
@@ -440,9 +440,12 @@
               </div>
             </div>
             <div class="slot-bet-bar" id="slot-bet-bar">
-              <button class="slot-bar-minus" onclick="adjustRoletinha(-0.50)">−</button>
-              <div class="slot-bar-value">R$ <span id="slot-bar-amount">1,00</span></div>
-              <button class="slot-bar-plus" onclick="adjustRoletinha(0.50)">+</button>
+              <button class="slot-bar-btn slot-bar-minus" onclick="adjustRoletinha(-0.50)">−</button>
+              <div class="slot-bar-display">
+                <span class="slot-bar-label">APOSTA</span>
+                <span class="slot-bar-amount" id="slot-bar-amount">R$ 1,00</span>
+              </div>
+              <button class="slot-bar-btn slot-bar-plus" onclick="adjustRoletinha(0.50)">+</button>
             </div>
           </div>
           <div class="bet-buttons">
@@ -1055,6 +1058,6 @@
 </div><!-- /app-viewport -->
 
 <script src="config.js?v=6"></script>
-<script src="app.js?v=67"></script>
+<script src="app.js?v=68"></script>
 </body>
 </html>
