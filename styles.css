@@ -1370,6 +1370,14 @@ img { max-width: 100%; display: block; }
   margin: 0.5rem auto;
   max-width: 420px;
 }
+.slot-arc-logo {
+  position: absolute;
+  top: 5%;
+  left: 22%;
+  right: 22%;
+  z-index: 3;
+  pointer-events: none;
+}
 .slot-frame-img {
   width: 100%;
   display: block;
