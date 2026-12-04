@@ -1420,7 +1420,7 @@ img { max-width: 100%; display: block; }
 .slot-bar-plus { background: var(--green); }
 .slot-bar-amount {
   color: #fff;
-  font-size: 1.125rem;
+  font-size: 1.5rem;
   font-weight: 800;
   white-space: nowrap;
 }
