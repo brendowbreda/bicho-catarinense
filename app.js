@@ -1905,124 +1905,77 @@ document.addEventListener('input', (e) => {
 
 // ===== SLOT LIGHTS ANIMATION =====
 (function initSlotLights() {
-  const container = document.getElementById('slot-lights');
-  if (!container) return;
+  const frameOn = document.getElementById('slot-frame-on');
+  if (!frameOn) return;
 
-  // Bulb positions detected from the frame image (% of image dimensions)
-  // Outer arc (11 bulbs, left to right)
+  // Bulb positions (% of image) detected from the frame artwork
   const arc = [
-    {x:13.3,y:27.0},{x:15.4,y:22.8},{x:18.8,y:16.3},{x:27.4,y:10.1},{x:38.7,y:5.0},
-    {x:49.8,y:3.9},{x:61.3,y:4.9},{x:72.0,y:10.2},{x:80.8,y:16.5},{x:84.5,y:22.5},{x:86.3,y:27.0}
+    {x:13.3,y:27.0,r:3.2},{x:15.4,y:22.8,r:3.2},{x:18.8,y:16.3,r:3.2},{x:27.4,y:10.1,r:3.2},{x:38.7,y:5.0,r:3.2},
+    {x:49.8,y:3.9,r:3.2},{x:61.3,y:4.9,r:3.2},{x:72.0,y:10.2,r:3.2},{x:80.8,y:16.5,r:3.2},{x:84.5,y:22.5,r:3.2},{x:86.3,y:27.0,r:3.2}
   ];
-  // Inner arc (11 bulbs at ~y33%)
   const inner = [
-    {x:9.7,y:33.0},{x:17.3,y:33.0},{x:25.4,y:32.9},{x:33.6,y:32.8},{x:41.7,y:32.9},
-    {x:50.0,y:32.8},{x:58.7,y:33.0},{x:67.0,y:33.0},{x:75.2,y:33.0},{x:83.5,y:32.9},{x:90.9,y:33.0}
+    {x:9.7,y:33.0,r:2.2},{x:17.3,y:33.0,r:2.2},{x:25.4,y:32.9,r:2.2},{x:33.6,y:32.8,r:2.2},{x:41.7,y:32.9,r:2.2},
+    {x:50.0,y:32.8,r:2.2},{x:58.7,y:33.0,r:2.2},{x:67.0,y:33.0,r:2.2},{x:75.2,y:33.0,r:2.2},{x:83.5,y:32.9,r:2.2},{x:90.9,y:33.0,r:2.2}
   ];
-  // Left side (8 bulbs, top to bottom)
   const left = [
-    {x:3.6,y:38.0},{x:3.6,y:44.5},{x:3.6,y:51.2},{x:4.2,y:57.9},
-    {x:3.6,y:65.1},{x:3.6,y:72.2},{x:3.6,y:79.3},{x:3.6,y:86.2}
+    {x:3.6,y:38.0,r:2.4},{x:3.6,y:44.5,r:2.4},{x:3.6,y:51.2,r:2.4},{x:4.2,y:57.9,r:2.4},
+    {x:3.6,y:65.1,r:2.4},{x:3.6,y:72.2,r:2.4},{x:3.6,y:79.3,r:2.4},{x:3.6,y:86.2,r:2.4}
   ];
-  // Right side (8 bulbs, top to bottom)
   const right = [
-    {x:96.1,y:38.0},{x:96.3,y:44.5},{x:96.4,y:51.3},{x:96.0,y:57.9},
-    {x:96.2,y:65.2},{x:96.3,y:72.2},{x:96.3,y:79.2},{x:96.3,y:86.2}
+    {x:96.1,y:38.0,r:2.4},{x:96.3,y:44.5,r:2.4},{x:96.4,y:51.3,r:2.4},{x:96.0,y:57.9,r:2.4},
+    {x:96.2,y:65.2,r:2.4},{x:96.3,y:72.2,r:2.4},{x:96.3,y:79.2,r:2.4},{x:96.3,y:86.2,r:2.4}
   ];
-  // Bottom (11 bulbs, left to right)
   const bottom = [
-    {x:6.1,y:94.3},{x:15.2,y:94.8},{x:24.0,y:94.7},{x:32.6,y:94.6},{x:41.4,y:94.7},
-    {x:50.1,y:94.8},{x:58.8,y:94.6},{x:67.6,y:94.8},{x:76.3,y:94.7},{x:85.0,y:94.7},{x:94.0,y:94.3}
+    {x:6.1,y:94.3,r:2.4},{x:15.2,y:94.8,r:2.4},{x:24.0,y:94.7,r:2.4},{x:32.6,y:94.6,r:2.4},{x:41.4,y:94.7,r:2.4},
+    {x:50.1,y:94.8,r:2.4},{x:58.8,y:94.6,r:2.4},{x:67.6,y:94.8,r:2.4},{x:76.3,y:94.7,r:2.4},{x:85.0,y:94.7,r:2.4},{x:94.0,y:94.3,r:2.4}
+  ];
+  const rectLeft = [], rectRight = [], rectBottom = [];
+  for (let i = 0; i < 7; i++) { const y = 38.5+i*6; rectLeft.push({x:7,y,r:1.8}); rectRight.push({x:93,y,r:1.8}); }
+  for (let i = 0; i < 10; i++) rectBottom.push({x:11+i*8.5, y:79.5, r:1.8});
+
+  // Outer chase ring (clockwise from top-center)
+  const outerRing = [
+    ...arc.slice(5), ...right, ...bottom.slice().reverse(), ...left.slice().reverse(), ...arc.slice(0,5)
+  ];
+  // Inner rectangle ring (clockwise from top-left)
+  const rectRing = [
+    ...inner, ...rectRight, ...rectBottom.slice().reverse(), ...rectLeft.slice().reverse()
   ];
 
-  // Inner rectangle lights (around the reel window)
-  // Reel window: x 8.1-91.5%, y 36.5-78%. Border center is just outside.
-  const rectLeft = [];
-  const rectRight = [];
-  const rectBottom = [];
-  for (let i = 0; i < 7; i++) {
-    const y = 38.5 + i * 6;
-    rectLeft.push({x:7.0, y});
-    rectRight.push({x:93.0, y});
+  let outerPos = 0, rectPos = 0;
+  const outerCount = 5, rectCount = 4;
+
+  function buildMask(ring, pos, count) {
+    const frW = frameOn.offsetWidth;
+    const frH = frameOn.offsetHeight;
+    const parts = [];
+    for (let i = 0; i < count; i++) {
+      const b = ring[(pos + i) % ring.length];
+      const rpx = b.r / 100 * frW;
+      parts.push(`radial-gradient(circle ${rpx}px at ${b.x}% ${b.y}%, black 70%, transparent 100%)`);
+    }
+    return parts;
   }
-  for (let i = 0; i < 10; i++) {
-    rectBottom.push({x: 11 + i * 8.5, y: 79.5});
-  }
-
-  const sizes = {arc:[6.5,5.5], inner:[4.5,3.8], side:[5,4.2], rect:[3.8,3.2]};
-
-  function makeLight(pos, type) {
-    const el = document.createElement('div');
-    el.className = 'slot-light ' + type;
-    const [w, h] = sizes[type];
-    el.style.left = (pos.x - w/2) + '%';
-    el.style.top = (pos.y - h/2) + '%';
-    container.appendChild(el);
-    return el;
-  }
-
-  const allEls = [];
-
-  // Outer frame lights
-  const arcEls = arc.map(p => makeLight(p, 'arc'));
-  const innerEls = inner.map(p => makeLight(p, 'inner'));
-  const leftEls = left.map(p => makeLight(p, 'side'));
-  const rightEls = right.map(p => makeLight(p, 'side'));
-  const bottomEls = bottom.map(p => makeLight(p, 'side'));
-  allEls.push(...arcEls, ...innerEls, ...leftEls, ...rightEls, ...bottomEls);
-
-  // Inner rectangle lights
-  const rectLeftEls = rectLeft.map(p => makeLight(p, 'rect'));
-  const rectRightEls = rectRight.map(p => makeLight(p, 'rect'));
-  const rectBottomEls = rectBottom.map(p => makeLight(p, 'rect'));
-  allEls.push(...rectLeftEls, ...rectRightEls, ...rectBottomEls);
-
-  // Outer chase ring: clockwise from top-center
-  const outerChase = [];
-  outerChase.push(
-    ...arcEls.slice(5), ...rightEls,
-    ...bottomEls.slice().reverse(),
-    ...leftEls.slice().reverse(),
-    ...arcEls.slice(0, 5)
-  );
-
-  // Inner rectangle chase ring: clockwise from top-left
-  // top (inner arc left→right) → right side down → bottom right→left → left side up
-  const rectChase = [];
-  rectChase.push(
-    ...innerEls,
-    ...rectRightEls,
-    ...rectBottomEls.slice().reverse(),
-    ...rectLeftEls.slice().reverse()
-  );
-
-  const totalOuter = outerChase.length;
-  const totalRect = rectChase.length;
-  let outerPos = 0;
-  let rectPos = 0;
 
   function chaseStep() {
-    outerChase.forEach(el => el.classList.remove('on'));
-    rectChase.forEach(el => el.classList.remove('on'));
-    for (let i = 0; i < 5; i++) {
-      outerChase[(outerPos + i) % totalOuter].classList.add('on');
-    }
-    for (let i = 0; i < 4; i++) {
-      rectChase[(rectPos + i) % totalRect].classList.add('on');
-    }
-    outerPos = (outerPos + 1) % totalOuter;
-    rectPos = (rectPos + 1) % totalRect;
+    const masks = [
+      ...buildMask(outerRing, outerPos, outerCount),
+      ...buildMask(rectRing, rectPos, rectCount)
+    ];
+    const m = masks.join(', ');
+    frameOn.style.webkitMaskImage = m;
+    frameOn.style.maskImage = m;
+    outerPos = (outerPos + 1) % outerRing.length;
+    rectPos = (rectPos + 1) % rectRing.length;
   }
 
   let chaseInterval = setInterval(chaseStep, 70);
 
   window.slotLightsWin = function() {
     clearInterval(chaseInterval);
-    container.classList.add('win');
-    allEls.forEach(el => el.classList.add('on'));
+    frameOn.classList.add('win');
     setTimeout(() => {
-      container.classList.remove('win');
-      allEls.forEach(el => el.classList.remove('on'));
+      frameOn.classList.remove('win');
       outerPos = 0;
       rectPos = 0;
       chaseInterval = setInterval(chaseStep, 70);
