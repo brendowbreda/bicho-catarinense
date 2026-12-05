@@ -1595,6 +1595,38 @@ img { max-width: 100%; display: block; }
   flex-shrink: 0;
   border-radius: 50%;
 }
+.slot-bet-bar-preview {
+  display: flex;
+  justify-content: center;
+  margin: 0.5rem 0 0.75rem;
+}
+.slot-bet-bar-img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #1a1a1a;
+  border-radius: 8px;
+  padding: 0.4rem 1.25rem;
+}
+.preview-btn-minus, .preview-btn-plus {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.875rem;
+  color: #fff;
+}
+.preview-btn-minus { background: #C0392B; }
+.preview-btn-plus { background: var(--green); }
+.preview-amount {
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.9375rem;
+}
 
 .slots-girar-btn {
   display: block;
