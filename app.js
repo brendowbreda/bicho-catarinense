@@ -1908,46 +1908,63 @@ document.addEventListener('input', (e) => {
   const frameOn = document.getElementById('slot-frame-on');
   if (!frameOn) return;
 
-  // Bulb positions (% of image) detected from the frame artwork
-  const arc = [
-    {x:13.3,y:27.0,r:3.2},{x:15.4,y:22.8,r:3.2},{x:18.8,y:16.3,r:3.2},{x:27.4,y:10.1,r:3.2},{x:38.7,y:5.0,r:3.2},
-    {x:49.8,y:3.9,r:3.2},{x:61.3,y:4.9,r:3.2},{x:72.0,y:10.2,r:3.2},{x:80.8,y:16.5,r:3.2},{x:84.5,y:22.5,r:3.2},{x:86.3,y:27.0,r:3.2}
-  ];
-  const inner = [
-    {x:9.7,y:33.0,r:2.2},{x:17.3,y:33.0,r:2.2},{x:25.4,y:32.9,r:2.2},{x:33.6,y:32.8,r:2.2},{x:41.7,y:32.9,r:2.2},
-    {x:50.0,y:32.8,r:2.2},{x:58.7,y:33.0,r:2.2},{x:67.0,y:33.0,r:2.2},{x:75.2,y:33.0,r:2.2},{x:83.5,y:32.9,r:2.2},{x:90.9,y:33.0,r:2.2}
-  ];
-  const left = [
-    {x:3.6,y:38.0,r:2.4},{x:3.6,y:44.5,r:2.4},{x:3.6,y:51.2,r:2.4},{x:4.2,y:57.9,r:2.4},
-    {x:3.6,y:65.1,r:2.4},{x:3.6,y:72.2,r:2.4},{x:3.6,y:79.3,r:2.4},{x:3.6,y:86.2,r:2.4}
-  ];
-  const right = [
-    {x:96.1,y:38.0,r:2.4},{x:96.3,y:44.5,r:2.4},{x:96.4,y:51.3,r:2.4},{x:96.0,y:57.9,r:2.4},
-    {x:96.2,y:65.2,r:2.4},{x:96.3,y:72.2,r:2.4},{x:96.3,y:79.2,r:2.4},{x:96.3,y:86.2,r:2.4}
-  ];
-  const bottom = [
-    {x:6.1,y:94.3,r:2.4},{x:15.2,y:94.8,r:2.4},{x:24.0,y:94.7,r:2.4},{x:32.6,y:94.6,r:2.4},{x:41.4,y:94.7,r:2.4},
-    {x:50.1,y:94.8,r:2.4},{x:58.8,y:94.6,r:2.4},{x:67.6,y:94.8,r:2.4},{x:76.3,y:94.7,r:2.4},{x:85.0,y:94.7,r:2.4},{x:94.0,y:94.3,r:2.4}
-  ];
-  const rectLeft = [], rectRight = [], rectBottom = [];
-  for (let i = 0; i < 7; i++) { const y = 38.5+i*6; rectLeft.push({x:7,y,r:1.8}); rectRight.push({x:93,y,r:1.8}); }
-  for (let i = 0; i < 10; i++) rectBottom.push({x:11+i*8.5, y:79.5, r:1.8});
+  // Arc lights OFF during play, ON only during win (handled by .win class removing mask)
 
-  // Outer chase ring (clockwise from top-center)
+  // Outer frame top bar (11 bulbs, y≈31.6)
+  const outerTop = [
+    {x:10.3,y:31.6,r:2.0},{x:16.6,y:31.6,r:2.0},{x:25.9,y:31.7,r:2.0},
+    {x:33.6,y:31.6,r:2.0},{x:42.1,y:31.9,r:2.0},{x:49.7,y:31.6,r:2.0},
+    {x:58.0,y:31.6,r:2.0},{x:66.3,y:31.5,r:2.0},{x:74.9,y:31.7,r:2.0},
+    {x:83.3,y:31.6,r:2.0},{x:91.0,y:31.9,r:2.0}
+  ];
+  // Outer frame left (8 bulbs, top to bottom)
+  const outerLeft = [
+    {x:3.8,y:37.8,r:2.4},{x:3.8,y:44.8,r:2.4},{x:3.8,y:51.3,r:2.4},{x:3.5,y:58.1,r:2.4},
+    {x:3.9,y:65.1,r:2.4},{x:3.8,y:72.2,r:2.4},{x:3.9,y:79.2,r:2.4},{x:3.8,y:86.1,r:2.4}
+  ];
+  // Outer frame right (8 bulbs, top to bottom)
+  const outerRight = [
+    {x:95.4,y:37.7,r:2.4},{x:95.4,y:44.7,r:2.4},{x:95.4,y:51.3,r:2.4},{x:95.6,y:58.2,r:2.4},
+    {x:95.3,y:65.1,r:2.4},{x:95.4,y:72.1,r:2.4},{x:95.3,y:79.2,r:2.4},{x:95.4,y:86.1,r:2.4}
+  ];
+  // Outer frame bottom (11 bulbs, left to right)
+  const outerBottom = [
+    {x:7.6,y:93.1,r:2.4},{x:15.3,y:93.3,r:2.4},{x:24.7,y:93.5,r:2.4},
+    {x:33.3,y:93.4,r:2.4},{x:41.9,y:93.5,r:2.4},{x:50.4,y:93.4,r:2.4},
+    {x:58.8,y:93.4,r:2.4},{x:67.4,y:93.4,r:2.4},{x:76.3,y:93.5,r:2.4},
+    {x:84.5,y:93.3,r:2.4},{x:91.9,y:92.9,r:2.4}
+  ];
+  // Inner rectangle top (11 bulbs, y≈33.9)
+  const innerTop = [
+    {x:9.4,y:33.9,r:1.6},{x:17.5,y:34.2,r:1.6},{x:25.6,y:34.0,r:1.6},
+    {x:33.6,y:34.0,r:1.6},{x:41.3,y:34.0,r:1.6},{x:49.7,y:33.9,r:1.6},
+    {x:57.9,y:33.9,r:1.6},{x:66.2,y:33.9,r:1.6},{x:74.7,y:33.9,r:1.6},
+    {x:82.6,y:33.7,r:1.6},{x:90.2,y:34.1,r:1.6}
+  ];
+  // Inner rectangle bottom (26 bulbs, y≈78.5)
+  const innerBottom = [
+    {x:12.7,y:78.5,r:1.3},{x:15.6,y:78.5,r:1.3},{x:18.7,y:78.5,r:1.3},
+    {x:21.7,y:78.5,r:1.3},{x:24.8,y:78.5,r:1.3},{x:27.8,y:78.5,r:1.3},
+    {x:30.8,y:78.5,r:1.3},{x:33.8,y:78.5,r:1.3},{x:36.8,y:78.5,r:1.3},
+    {x:39.9,y:78.5,r:1.3},{x:42.9,y:78.5,r:1.3},{x:45.9,y:78.5,r:1.3},
+    {x:48.9,y:78.5,r:1.3},{x:51.9,y:78.5,r:1.3},{x:55.0,y:78.5,r:1.3},
+    {x:58.0,y:78.5,r:1.3},{x:61.0,y:78.5,r:1.3},{x:64.0,y:78.5,r:1.3},
+    {x:67.0,y:78.5,r:1.3},{x:70.1,y:78.5,r:1.3},{x:73.1,y:78.5,r:1.3},
+    {x:76.1,y:78.5,r:1.3},{x:79.1,y:78.5,r:1.3},{x:82.1,y:78.5,r:1.3},
+    {x:85.0,y:78.5,r:1.3},{x:87.4,y:78.5,r:1.3}
+  ];
+
+  // Outer perimeter ring (clockwise: top → right → bottom reversed → left reversed)
   const outerRing = [
-    ...arc.slice(5), ...right, ...bottom.slice().reverse(), ...left.slice().reverse(), ...arc.slice(0,5)
+    ...outerTop, ...outerRight, ...outerBottom.slice().reverse(), ...outerLeft.slice().reverse()
   ];
-  // Inner rectangle ring (clockwise from top-left)
-  const rectRing = [
-    ...inner, ...rectRight, ...rectBottom.slice().reverse(), ...rectLeft.slice().reverse()
-  ];
+  // Inner rectangle ring (top left-to-right, bottom right-to-left)
+  const innerRing = [...innerTop, ...innerBottom.slice().reverse()];
 
-  let outerPos = 0, rectPos = 0;
-  const outerCount = 5, rectCount = 4;
+  let outerPos = 0, innerPos = 0;
 
   function buildMask(ring, pos, count) {
     const frW = frameOn.offsetWidth;
-    const frH = frameOn.offsetHeight;
     const parts = [];
     for (let i = 0; i < count; i++) {
       const b = ring[(pos + i) % ring.length];
@@ -1959,14 +1976,14 @@ document.addEventListener('input', (e) => {
 
   function chaseStep() {
     const masks = [
-      ...buildMask(outerRing, outerPos, outerCount),
-      ...buildMask(rectRing, rectPos, rectCount)
+      ...buildMask(outerRing, outerPos, 5),
+      ...buildMask(innerRing, innerPos, 4)
     ];
     const m = masks.join(', ');
     frameOn.style.webkitMaskImage = m;
     frameOn.style.maskImage = m;
     outerPos = (outerPos + 1) % outerRing.length;
-    rectPos = (rectPos + 1) % rectRing.length;
+    innerPos = (innerPos + 1) % innerRing.length;
   }
 
   let chaseInterval = setInterval(chaseStep, 70);
@@ -1977,7 +1994,7 @@ document.addEventListener('input', (e) => {
     setTimeout(() => {
       frameOn.classList.remove('win');
       outerPos = 0;
-      rectPos = 0;
+      innerPos = 0;
       chaseInterval = setInterval(chaseStep, 70);
     }, 3000);
   };

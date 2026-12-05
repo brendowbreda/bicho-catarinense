@@ -1389,7 +1389,7 @@ img { max-width: 100%; display: block; }
   animation: frameFlash 0.25s ease-in-out infinite alternate;
 }
 @keyframes frameFlash {
-  0% { opacity: 0.3; }
+  0% { opacity: 0.6; }
   100% { opacity: 1; }
 }
 .slot-arc-logo {
