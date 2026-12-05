@@ -1909,50 +1909,37 @@ document.addEventListener('input', (e) => {
   if (!frameOn) return;
 
   const outerTop = [
-    {x:9.5,y:33.1,r:2.2},{x:17.1,y:33.1,r:2.2},{x:25.2,y:33.1,r:2.2},
-    {x:33.3,y:33.1,r:2.2},{x:41.5,y:33.1,r:2.2},{x:49.7,y:33.1,r:2.2},
-    {x:57.9,y:33.1,r:2.2},{x:66.1,y:33.1,r:2.2},{x:74.3,y:33.1,r:2.2},
-    {x:82.5,y:33.1,r:2.2},{x:89.8,y:33.1,r:2.2}
+    {x:9.7,y:32.4,r:2.2},{x:17.1,y:32.3,r:2.2},{x:25.3,y:32.5,r:2.2},
+    {x:33.3,y:32.3,r:2.2},{x:41.5,y:32.5,r:2.2},{x:49.7,y:32.4,r:2.2},
+    {x:57.8,y:32.5,r:2.2},{x:66.1,y:32.3,r:2.2},{x:74.3,y:32.5,r:2.2},
+    {x:82.5,y:32.3,r:2.2},{x:89.8,y:32.5,r:2.2}
   ];
   const outerLeft = [
-    {x:3.7,y:38.4,r:2.4},{x:3.7,y:44.8,r:2.4},{x:3.7,y:51.3,r:2.4},{x:3.7,y:58.2,r:2.4},
-    {x:3.8,y:65.2,r:2.4},{x:3.8,y:72.3,r:2.4},{x:3.8,y:79.4,r:2.4},{x:3.8,y:86.2,r:2.4}
+    {x:3.8,y:37.0,r:2.4},{x:3.8,y:44.3,r:2.4},{x:3.8,y:50.7,r:2.4},{x:3.8,y:57.6,r:2.4},
+    {x:3.8,y:64.7,r:2.4},{x:3.7,y:71.7,r:2.4},{x:3.7,y:78.8,r:2.4},{x:3.6,y:85.6,r:2.4}
   ];
   const outerRight = [
-    {x:95.5,y:38.4,r:2.4},{x:95.6,y:44.8,r:2.4},{x:95.7,y:51.3,r:2.4},{x:95.7,y:58.2,r:2.4},
-    {x:95.7,y:65.2,r:2.4},{x:95.7,y:72.2,r:2.4},{x:95.7,y:79.3,r:2.4},{x:95.7,y:86.2,r:2.4}
+    {x:95.8,y:37.0,r:2.4},{x:95.8,y:44.3,r:2.4},{x:95.9,y:50.7,r:2.4},{x:95.8,y:57.6,r:2.4},
+    {x:95.6,y:64.7,r:2.4},{x:95.6,y:71.7,r:2.4},{x:95.5,y:78.8,r:2.4},{x:95.8,y:85.6,r:2.4}
   ];
   const outerBottom = [
-    {x:6.9,y:94.7,r:2.4},{x:15.2,y:94.7,r:2.4},{x:23.9,y:94.7,r:2.4},
-    {x:32.6,y:94.8,r:2.4},{x:41.4,y:94.8,r:2.4},{x:50.0,y:94.7,r:2.4},
-    {x:58.7,y:94.7,r:2.4},{x:67.3,y:94.7,r:2.4},{x:76.0,y:94.7,r:2.4},
-    {x:84.6,y:94.7,r:2.4},{x:93.0,y:94.3,r:2.4}
+    {x:5.8,y:93.7,r:2.4},{x:15.1,y:94.0,r:2.4},{x:23.9,y:94.0,r:2.4},
+    {x:32.6,y:94.1,r:2.4},{x:41.7,y:94.0,r:2.4},{x:50.0,y:94.0,r:2.4},
+    {x:58.7,y:94.0,r:2.4},{x:67.1,y:94.1,r:2.4},{x:76.0,y:94.0,r:2.4},
+    {x:84.6,y:94.2,r:2.4},{x:93.6,y:93.7,r:2.4}
   ];
   const innerTop = [
-    {x:9.9,y:33.8,r:1.4},{x:17.3,y:33.9,r:1.4},{x:25.2,y:33.9,r:1.4},
-    {x:33.4,y:33.9,r:1.4},{x:41.5,y:33.9,r:1.4},{x:49.9,y:33.9,r:1.4},
-    {x:58.0,y:33.9,r:1.4},{x:66.3,y:33.9,r:1.4},{x:74.4,y:33.9,r:1.4},
-    {x:82.6,y:33.9,r:1.4},{x:89.5,y:33.8,r:1.4}
-  ];
-  const innerBottom = [
-    {x:12.1,y:77.8,r:1.2},{x:13.9,y:77.8,r:1.2},{x:18.1,y:77.8,r:1.2},
-    {x:22.2,y:77.8,r:1.2},{x:24.7,y:77.8,r:1.2},{x:27.4,y:77.8,r:1.2},
-    {x:32.0,y:77.9,r:1.2},{x:33.7,y:77.9,r:1.2},{x:37.3,y:77.8,r:1.2},
-    {x:39.6,y:77.8,r:1.2},{x:41.7,y:77.8,r:1.2},{x:45.2,y:77.8,r:1.2},
-    {x:48.1,y:77.9,r:1.2},{x:50.3,y:77.8,r:1.2},{x:55.5,y:77.8,r:1.2},
-    {x:58.4,y:77.8,r:1.2},{x:62.6,y:77.8,r:1.2},{x:70.5,y:77.8,r:1.2},
-    {x:73.6,y:77.9,r:1.2},{x:75.4,y:77.8,r:1.2},{x:79.0,y:77.8,r:1.2},
-    {x:81.4,y:77.8,r:1.2},{x:84.0,y:77.9,r:1.2}
+    {x:9.0,y:34.5,r:1.4},{x:17.4,y:34.5,r:1.4},{x:25.4,y:34.5,r:1.4},
+    {x:33.4,y:34.5,r:1.4},{x:41.9,y:34.5,r:1.4},{x:50.0,y:34.5,r:1.4},
+    {x:58.2,y:34.5,r:1.4},{x:66.9,y:34.4,r:1.4},{x:74.9,y:34.4,r:1.4},
+    {x:82.2,y:34.5,r:1.4},{x:90.2,y:34.5,r:1.4}
   ];
 
-  // Outer perimeter ring (clockwise: top → right → bottom reversed → left reversed)
   const outerRing = [
     ...outerTop, ...outerRight, ...outerBottom.slice().reverse(), ...outerLeft.slice().reverse()
   ];
-  // Inner rectangle ring (top left-to-right, bottom right-to-left)
-  const innerRing = [...innerTop, ...innerBottom.slice().reverse()];
 
-  let outerPos = 0, innerPos = 0;
+  let outerPos = 0;
 
   function buildMask(ring, pos, count) {
     const frW = frameOn.offsetWidth;
@@ -1965,16 +1952,18 @@ document.addEventListener('input', (e) => {
     return parts;
   }
 
+  let innerPos = 0;
+
   function chaseStep() {
     const masks = [
       ...buildMask(outerRing, outerPos, 5),
-      ...buildMask(innerRing, innerPos, 4)
+      ...buildMask(innerTop, innerPos, 3)
     ];
     const m = masks.join(', ');
     frameOn.style.webkitMaskImage = m;
     frameOn.style.maskImage = m;
     outerPos = (outerPos + 1) % outerRing.length;
-    innerPos = (innerPos + 1) % innerRing.length;
+    innerPos = (innerPos + 1) % innerTop.length;
   }
 
   let chaseInterval = setInterval(chaseStep, 70);
