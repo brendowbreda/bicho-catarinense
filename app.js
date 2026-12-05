@@ -1908,82 +1908,97 @@ document.addEventListener('input', (e) => {
   const container = document.getElementById('slot-lights');
   if (!container) return;
 
-  // Light positions around the frame (% from top-left of slot-machine-wrap)
-  // Top arc: 13 lights
-  const lights = [
-    {x:50, y:1.5},   // top center
-    {x:40, y:2},      {x:60, y:2},
-    {x:31, y:4},      {x:69, y:4},
-    {x:23, y:8},      {x:77, y:8},
-    {x:17, y:13},     {x:83, y:13},
-    {x:12, y:19},     {x:88, y:19},
-    {x:8.5, y:26},    {x:91.5, y:26},
-    // Side lights (left then right)
-    {x:5, y:33},      {x:95, y:33},
-    {x:3.5, y:41},    {x:96.5, y:41},
-    {x:3, y:49},      {x:97, y:49},
-    {x:3.5, y:57},    {x:96.5, y:57},
-    {x:5, y:65},      {x:95, y:65},
-    // Bottom corners
-    {x:7, y:72},      {x:93, y:72},
-    // Bottom row
-    {x:14, y:77},     {x:86, y:77},
-    {x:22, y:79},     {x:78, y:79},
-    {x:30, y:80},     {x:70, y:80},
-    {x:38, y:80.5},   {x:62, y:80.5},
-    {x:50, y:81},
+  // Bulb positions detected from the frame image (% of image dimensions)
+  // Outer arc (11 bulbs, left to right)
+  const arc = [
+    {x:13.3,y:27.0},{x:15.4,y:22.8},{x:18.8,y:16.3},{x:27.4,y:10.1},{x:38.7,y:5.0},
+    {x:49.8,y:3.9},{x:61.3,y:4.9},{x:72.0,y:10.2},{x:80.8,y:16.5},{x:84.5,y:22.5},{x:86.3,y:27.0}
+  ];
+  // Inner arc (11 bulbs at ~y33%)
+  const inner = [
+    {x:9.7,y:33.0},{x:17.3,y:33.0},{x:25.4,y:32.9},{x:33.6,y:32.8},{x:41.7,y:32.9},
+    {x:50.0,y:32.8},{x:58.7,y:33.0},{x:67.0,y:33.0},{x:75.2,y:33.0},{x:83.5,y:32.9},{x:90.9,y:33.0}
+  ];
+  // Left side (8 bulbs, top to bottom)
+  const left = [
+    {x:3.6,y:38.0},{x:3.6,y:44.5},{x:3.6,y:51.2},{x:4.2,y:57.9},
+    {x:3.6,y:65.1},{x:3.6,y:72.2},{x:3.6,y:79.3},{x:3.6,y:86.2}
+  ];
+  // Right side (8 bulbs, top to bottom)
+  const right = [
+    {x:96.1,y:38.0},{x:96.3,y:44.5},{x:96.4,y:51.3},{x:96.0,y:57.9},
+    {x:96.2,y:65.2},{x:96.3,y:72.2},{x:96.3,y:79.2},{x:96.3,y:86.2}
+  ];
+  // Bottom (11 bulbs, left to right)
+  const bottom = [
+    {x:6.1,y:94.3},{x:15.2,y:94.8},{x:24.0,y:94.7},{x:32.6,y:94.6},{x:41.4,y:94.7},
+    {x:50.1,y:94.8},{x:58.8,y:94.6},{x:67.6,y:94.8},{x:76.3,y:94.7},{x:85.0,y:94.7},{x:94.0,y:94.3}
   ];
 
-  // Reorder for clockwise chase: top-center, go right, down right side, bottom right-to-left, up left side
-  const ordered = [
-    0,  // top center
-    2, 4, 6, 8, 10, 12,  // right side of arc
-    14, 16, 18, 20, 22, 24, // right side down
-    26, 28, 30, 32,  // bottom right to center
-    33,  // bottom center
-    31, 29, 27, 25, // bottom left
-    23, 21, 19, 17, 15, 13, // left side up
-    11, 9, 7, 5, 3, 1  // left arc back to top
-  ];
-
-  const lightEls = [];
-  lights.forEach((pos, i) => {
+  function makeLight(pos, type) {
     const el = document.createElement('div');
-    el.className = 'slot-light';
-    el.style.left = (pos.x - 1.6) + '%';
-    el.style.top = (pos.y - 1.35) + '%';
+    el.className = 'slot-light ' + type;
+    const w = type === 'arc' ? 6.5 : type === 'inner' ? 4.5 : 5;
+    const h = type === 'arc' ? 5.5 : type === 'inner' ? 3.8 : 4.2;
+    el.style.left = (pos.x - w/2) + '%';
+    el.style.top = (pos.y - h/2) + '%';
     container.appendChild(el);
-    lightEls.push(el);
-  });
-
-  // Chase animation: 3 lights "on" chase clockwise
-  const totalLights = ordered.length;
-  let chasePos = 0;
-  const chaseCount = 4;
-
-  function chaseStep() {
-    lightEls.forEach(el => el.classList.remove('on'));
-    for (let i = 0; i < chaseCount; i++) {
-      const idx = ordered[(chasePos + i) % totalLights];
-      if (idx !== undefined && lightEls[idx]) {
-        lightEls[idx].classList.add('on');
-      }
-    }
-    chasePos = (chasePos + 1) % totalLights;
+    return el;
   }
 
-  let chaseInterval = setInterval(chaseStep, 80);
+  // Build all lights and track chase ring (outer perimeter)
+  const allEls = [];
+  const chaseEls = [];
 
-  // Win flash: stop chase, flash all, then resume
+  // Outer arc
+  const arcEls = arc.map(p => makeLight(p, 'arc'));
+  allEls.push(...arcEls);
+  // Inner arc (not in chase ring)
+  const innerEls = inner.map(p => makeLight(p, 'inner'));
+  allEls.push(...innerEls);
+  // Left side
+  const leftEls = left.map(p => makeLight(p, 'side'));
+  allEls.push(...leftEls);
+  // Right side
+  const rightEls = right.map(p => makeLight(p, 'side'));
+  allEls.push(...rightEls);
+  // Bottom
+  const bottomEls = bottom.map(p => makeLight(p, 'side'));
+  allEls.push(...bottomEls);
+
+  // Chase ring: clockwise from top-center
+  // arc[5] (center) → right arc → right side down → bottom right-to-left → left side up → left arc → back
+  chaseEls.push(
+    ...arcEls.slice(5),         // a5-a10: center to right
+    ...rightEls,                // right side down
+    ...bottomEls.slice().reverse(), // bottom right to left
+    ...leftEls.slice().reverse(),   // left side up
+    ...arcEls.slice(0, 5)       // a0-a4: left arc back to center
+  );
+
+  const totalChase = chaseEls.length;
+  let chasePos = 0;
+  const chaseCount = 5;
+
+  function chaseStep() {
+    chaseEls.forEach(el => el.classList.remove('on'));
+    for (let i = 0; i < chaseCount; i++) {
+      chaseEls[(chasePos + i) % totalChase].classList.add('on');
+    }
+    chasePos = (chasePos + 1) % totalChase;
+  }
+
+  let chaseInterval = setInterval(chaseStep, 70);
+
   window.slotLightsWin = function() {
     clearInterval(chaseInterval);
     container.classList.add('win');
-    lightEls.forEach(el => el.classList.add('on'));
+    allEls.forEach(el => el.classList.add('on'));
     setTimeout(() => {
       container.classList.remove('win');
-      lightEls.forEach(el => el.classList.remove('on'));
+      allEls.forEach(el => el.classList.remove('on'));
       chasePos = 0;
-      chaseInterval = setInterval(chaseStep, 80);
+      chaseInterval = setInterval(chaseStep, 70);
     }, 3000);
   };
 })();
