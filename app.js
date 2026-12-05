@@ -550,6 +550,7 @@ function showRoletinhaResult(betType, result) {
   setTimeout(() => {
     if (won) {
       toast(`Você ganhou R$ ${prize.toFixed(2).replace('.', ',')}! (${mult}x)`, 'success');
+      if (window.slotLightsWin) window.slotLightsWin();
     } else {
       toast('Não foi dessa vez, tente novamente!', 'error');
     }
@@ -1901,3 +1902,88 @@ function girarRoletaWheel() {
 document.addEventListener('input', (e) => {
   if (e.target.id === 'wheel-bet-amount') updateWheelPreview();
 });
+
+// ===== SLOT LIGHTS ANIMATION =====
+(function initSlotLights() {
+  const container = document.getElementById('slot-lights');
+  if (!container) return;
+
+  // Light positions around the frame (% from top-left of slot-machine-wrap)
+  // Top arc: 13 lights
+  const lights = [
+    {x:50, y:1.5},   // top center
+    {x:40, y:2},      {x:60, y:2},
+    {x:31, y:4},      {x:69, y:4},
+    {x:23, y:8},      {x:77, y:8},
+    {x:17, y:13},     {x:83, y:13},
+    {x:12, y:19},     {x:88, y:19},
+    {x:8.5, y:26},    {x:91.5, y:26},
+    // Side lights (left then right)
+    {x:5, y:33},      {x:95, y:33},
+    {x:3.5, y:41},    {x:96.5, y:41},
+    {x:3, y:49},      {x:97, y:49},
+    {x:3.5, y:57},    {x:96.5, y:57},
+    {x:5, y:65},      {x:95, y:65},
+    // Bottom corners
+    {x:7, y:72},      {x:93, y:72},
+    // Bottom row
+    {x:14, y:77},     {x:86, y:77},
+    {x:22, y:79},     {x:78, y:79},
+    {x:30, y:80},     {x:70, y:80},
+    {x:38, y:80.5},   {x:62, y:80.5},
+    {x:50, y:81},
+  ];
+
+  // Reorder for clockwise chase: top-center, go right, down right side, bottom right-to-left, up left side
+  const ordered = [
+    0,  // top center
+    2, 4, 6, 8, 10, 12,  // right side of arc
+    14, 16, 18, 20, 22, 24, // right side down
+    26, 28, 30, 32,  // bottom right to center
+    33,  // bottom center
+    31, 29, 27, 25, // bottom left
+    23, 21, 19, 17, 15, 13, // left side up
+    11, 9, 7, 5, 3, 1  // left arc back to top
+  ];
+
+  const lightEls = [];
+  lights.forEach((pos, i) => {
+    const el = document.createElement('div');
+    el.className = 'slot-light';
+    el.style.left = (pos.x - 1.6) + '%';
+    el.style.top = (pos.y - 1.35) + '%';
+    container.appendChild(el);
+    lightEls.push(el);
+  });
+
+  // Chase animation: 3 lights "on" chase clockwise
+  const totalLights = ordered.length;
+  let chasePos = 0;
+  const chaseCount = 4;
+
+  function chaseStep() {
+    lightEls.forEach(el => el.classList.remove('on'));
+    for (let i = 0; i < chaseCount; i++) {
+      const idx = ordered[(chasePos + i) % totalLights];
+      if (idx !== undefined && lightEls[idx]) {
+        lightEls[idx].classList.add('on');
+      }
+    }
+    chasePos = (chasePos + 1) % totalLights;
+  }
+
+  let chaseInterval = setInterval(chaseStep, 80);
+
+  // Win flash: stop chase, flash all, then resume
+  window.slotLightsWin = function() {
+    clearInterval(chaseInterval);
+    container.classList.add('win');
+    lightEls.forEach(el => el.classList.add('on'));
+    setTimeout(() => {
+      container.classList.remove('win');
+      lightEls.forEach(el => el.classList.remove('on'));
+      chasePos = 0;
+      chaseInterval = setInterval(chaseStep, 80);
+    }, 3000);
+  };
+})();
