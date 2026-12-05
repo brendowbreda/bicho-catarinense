@@ -1395,6 +1395,10 @@ img { max-width: 100%; display: block; }
   width: 5%;
   height: 4.2%;
 }
+.slot-light.rect {
+  width: 3.8%;
+  height: 3.2%;
+}
 .slot-light.on {
   opacity: 0.9;
   filter: drop-shadow(0 0 4px rgba(255,220,50,0.6));

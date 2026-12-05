@@ -1935,57 +1935,83 @@ document.addEventListener('input', (e) => {
     {x:50.1,y:94.8},{x:58.8,y:94.6},{x:67.6,y:94.8},{x:76.3,y:94.7},{x:85.0,y:94.7},{x:94.0,y:94.3}
   ];
 
+  // Inner rectangle lights (around the reel window)
+  // Reel window: x 8.1-91.5%, y 36.5-78%. Border center is just outside.
+  const rectLeft = [];
+  const rectRight = [];
+  const rectBottom = [];
+  for (let i = 0; i < 7; i++) {
+    const y = 38.5 + i * 6;
+    rectLeft.push({x:7.0, y});
+    rectRight.push({x:93.0, y});
+  }
+  for (let i = 0; i < 10; i++) {
+    rectBottom.push({x: 11 + i * 8.5, y: 79.5});
+  }
+
+  const sizes = {arc:[6.5,5.5], inner:[4.5,3.8], side:[5,4.2], rect:[3.8,3.2]};
+
   function makeLight(pos, type) {
     const el = document.createElement('div');
     el.className = 'slot-light ' + type;
-    const w = type === 'arc' ? 6.5 : type === 'inner' ? 4.5 : 5;
-    const h = type === 'arc' ? 5.5 : type === 'inner' ? 3.8 : 4.2;
+    const [w, h] = sizes[type];
     el.style.left = (pos.x - w/2) + '%';
     el.style.top = (pos.y - h/2) + '%';
     container.appendChild(el);
     return el;
   }
 
-  // Build all lights and track chase ring (outer perimeter)
   const allEls = [];
-  const chaseEls = [];
 
-  // Outer arc
+  // Outer frame lights
   const arcEls = arc.map(p => makeLight(p, 'arc'));
-  allEls.push(...arcEls);
-  // Inner arc (not in chase ring)
   const innerEls = inner.map(p => makeLight(p, 'inner'));
-  allEls.push(...innerEls);
-  // Left side
   const leftEls = left.map(p => makeLight(p, 'side'));
-  allEls.push(...leftEls);
-  // Right side
   const rightEls = right.map(p => makeLight(p, 'side'));
-  allEls.push(...rightEls);
-  // Bottom
   const bottomEls = bottom.map(p => makeLight(p, 'side'));
-  allEls.push(...bottomEls);
+  allEls.push(...arcEls, ...innerEls, ...leftEls, ...rightEls, ...bottomEls);
 
-  // Chase ring: clockwise from top-center
-  // arc[5] (center) → right arc → right side down → bottom right-to-left → left side up → left arc → back
-  chaseEls.push(
-    ...arcEls.slice(5),         // a5-a10: center to right
-    ...rightEls,                // right side down
-    ...bottomEls.slice().reverse(), // bottom right to left
-    ...leftEls.slice().reverse(),   // left side up
-    ...arcEls.slice(0, 5)       // a0-a4: left arc back to center
+  // Inner rectangle lights
+  const rectLeftEls = rectLeft.map(p => makeLight(p, 'rect'));
+  const rectRightEls = rectRight.map(p => makeLight(p, 'rect'));
+  const rectBottomEls = rectBottom.map(p => makeLight(p, 'rect'));
+  allEls.push(...rectLeftEls, ...rectRightEls, ...rectBottomEls);
+
+  // Outer chase ring: clockwise from top-center
+  const outerChase = [];
+  outerChase.push(
+    ...arcEls.slice(5), ...rightEls,
+    ...bottomEls.slice().reverse(),
+    ...leftEls.slice().reverse(),
+    ...arcEls.slice(0, 5)
   );
 
-  const totalChase = chaseEls.length;
-  let chasePos = 0;
-  const chaseCount = 5;
+  // Inner rectangle chase ring: clockwise from top-left
+  // top (inner arc left→right) → right side down → bottom right→left → left side up
+  const rectChase = [];
+  rectChase.push(
+    ...innerEls,
+    ...rectRightEls,
+    ...rectBottomEls.slice().reverse(),
+    ...rectLeftEls.slice().reverse()
+  );
+
+  const totalOuter = outerChase.length;
+  const totalRect = rectChase.length;
+  let outerPos = 0;
+  let rectPos = 0;
 
   function chaseStep() {
-    chaseEls.forEach(el => el.classList.remove('on'));
-    for (let i = 0; i < chaseCount; i++) {
-      chaseEls[(chasePos + i) % totalChase].classList.add('on');
+    outerChase.forEach(el => el.classList.remove('on'));
+    rectChase.forEach(el => el.classList.remove('on'));
+    for (let i = 0; i < 5; i++) {
+      outerChase[(outerPos + i) % totalOuter].classList.add('on');
     }
-    chasePos = (chasePos + 1) % totalChase;
+    for (let i = 0; i < 4; i++) {
+      rectChase[(rectPos + i) % totalRect].classList.add('on');
+    }
+    outerPos = (outerPos + 1) % totalOuter;
+    rectPos = (rectPos + 1) % totalRect;
   }
 
   let chaseInterval = setInterval(chaseStep, 70);
@@ -1997,7 +2023,8 @@ document.addEventListener('input', (e) => {
     setTimeout(() => {
       container.classList.remove('win');
       allEls.forEach(el => el.classList.remove('on'));
-      chasePos = 0;
+      outerPos = 0;
+      rectPos = 0;
       chaseInterval = setInterval(chaseStep, 70);
     }, 3000);
   };
