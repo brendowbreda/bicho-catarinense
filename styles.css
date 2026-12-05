@@ -1378,8 +1378,8 @@ img { max-width: 100%; display: block; }
   display: block;
   z-index: 4;
   pointer-events: none;
-  -webkit-mask-image: none;
-  mask-image: none;
+  -webkit-mask-image: linear-gradient(transparent, transparent);
+  mask-image: linear-gradient(transparent, transparent);
   -webkit-mask-composite: source-over;
   mask-composite: add;
 }
