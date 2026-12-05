@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=163">
+  <link rel="stylesheet" href="styles.css?v=164">
 </head>
 <body>
 
@@ -446,16 +446,38 @@
               <button class="slot-bar-btn slot-bar-plus" onclick="adjustRoletinha(0.50)">+</button>
             </div>
           </div>
-          <div class="bet-buttons">
-            <button class="bet-btn-par" id="btn-par" onclick="selectSlotsBet('par')">PAR</button>
-            <button class="bet-btn-impar" id="btn-impar" onclick="selectSlotsBet('impar')">ÍMPAR</button>
-          </div>
-          <div class="bet-buttons" style="grid-template-columns:1fr;margin-top:0;">
-            <button class="bet-btn-dourado" id="btn-bc" onclick="selectSlotsBet('bc')">DOURADO</button>
+          <div class="slot-circle-buttons">
+            <button class="slot-circle-btn" id="btn-par" onclick="selectAndSpin('par')">
+              <img src="img/btn-green.webp" alt="Par">
+            </button>
+            <button class="slot-circle-btn" id="btn-bc" onclick="selectAndSpin('bc')">
+              <img src="img/btn-gold.webp" alt="Dourado">
+            </button>
+            <button class="slot-circle-btn" id="btn-impar" onclick="selectAndSpin('impar')">
+              <img src="img/btn-red.webp" alt="Ímpar">
+            </button>
           </div>
           <input type="hidden" id="roletinha-amount" value="1.00">
           <div class="slots-ganha" id="slots-ganha" style="text-align:center;margin:0.5rem 1rem;">Ganha R$ 2,00</div>
-          <button class="slots-girar-btn" id="slots-girar-btn" onclick="girarSlots()">GIRAR</button>
+          <div class="slot-como-jogar">
+            <h3>Como jogar</h3>
+            <div class="slot-passo"><strong>1.</strong> Escolha o valor da aposta usando os botões <span style="color:#C0392B">−</span> e <span style="color:var(--green)">+</span></div>
+            <div class="slot-passo"><strong>2.</strong> Toque em um dos botões para girar:</div>
+            <div class="slot-regras">
+              <div class="slot-regra verde">
+                <img src="img/btn-green.webp" alt="" class="slot-regra-icon">
+                <div><strong>Par</strong> — se os 3 bichos forem de número par, você ganha <strong>2x</strong></div>
+              </div>
+              <div class="slot-regra vermelho">
+                <img src="img/btn-red.webp" alt="" class="slot-regra-icon">
+                <div><strong>Ímpar</strong> — se os 3 bichos forem de número ímpar, você ganha <strong>2x</strong></div>
+              </div>
+              <div class="slot-regra dourado">
+                <img src="img/btn-gold.webp" alt="" class="slot-regra-icon">
+                <div><strong>Dourado</strong> — se aparecerem 3 setes dourados, você ganha <strong>50x</strong></div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- ===== RECARGA PIX ===== -->
@@ -1056,6 +1078,6 @@
 </div><!-- /app-viewport -->
 
 <script src="config.js?v=6"></script>
-<script src="app.js?v=68"></script>
+<script src="app.js?v=69"></script>
 </body>
 </html>

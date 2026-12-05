@@ -558,11 +558,16 @@ function showRoletinhaResult(betType, result) {
 
 function selectSlotsBet(type) {
   roletinhaBetType = type;
-  document.querySelectorAll('.bet-btn-par,.bet-btn-impar,.bet-btn-dourado').forEach(el => el.classList.remove('selected'));
+  document.querySelectorAll('.slot-circle-btn').forEach(el => el.classList.remove('selected'));
   if (type === 'par') document.getElementById('btn-par').classList.add('selected');
   else if (type === 'impar') document.getElementById('btn-impar').classList.add('selected');
   else if (type === 'bc') document.getElementById('btn-bc').classList.add('selected');
   updateSlotsGanha();
+}
+
+function selectAndSpin(type) {
+  selectSlotsBet(type);
+  spinReels(type);
 }
 
 function girarSlots() {

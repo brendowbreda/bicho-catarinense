@@ -1530,6 +1530,71 @@ img { max-width: 100%; display: block; }
   color: var(--green);
   margin-top: 0.5rem;
 }
+.slot-circle-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+}
+.slot-circle-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  flex: 1;
+  max-width: 5.5rem;
+  transition: transform 0.15s;
+}
+.slot-circle-btn img {
+  width: 100%;
+  display: block;
+  border-radius: 50%;
+}
+.slot-circle-btn:active {
+  transform: scale(0.9);
+}
+.slot-circle-btn.selected img {
+  box-shadow: 0 0 0 3px #fff, 0 0 12px rgba(0,0,0,0.4);
+}
+.slot-como-jogar {
+  margin: 0.5rem 1rem 1.5rem;
+  padding: 1rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+.slot-como-jogar h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--dark);
+  margin: 0 0 0.75rem;
+}
+.slot-passo {
+  font-size: 0.875rem;
+  color: #555;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+.slot-regras {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.slot-regra {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.8125rem;
+  color: #444;
+  line-height: 1.4;
+}
+.slot-regra-icon {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
 
 .slots-girar-btn {
   display: block;
