@@ -1372,10 +1372,10 @@ img { max-width: 100%; display: block; }
 }
 .slot-arc-logo {
   position: absolute;
-  top: 15%;
+  top: 12%;
   left: 50%;
   transform: translateX(-50%);
-  width: 42%;
+  width: 55%;
   z-index: 3;
   pointer-events: none;
 }
