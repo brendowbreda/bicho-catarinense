@@ -1542,7 +1542,7 @@ img { max-width: 100%; display: block; }
   padding: 0;
   cursor: pointer;
   flex: 1;
-  max-width: 5.5rem;
+  max-width: 7rem;
   transition: transform 0.15s;
 }
 .slot-circle-btn img {
