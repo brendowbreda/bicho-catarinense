@@ -1908,62 +1908,43 @@ document.addEventListener('input', (e) => {
   const frameOn = document.getElementById('slot-frame-on');
   if (!frameOn) return;
 
-  const outerTop = [
-    {x:9.7,y:32.4,r:2.2},{x:17.1,y:32.3,r:2.2},{x:25.3,y:32.5,r:2.2},
-    {x:33.3,y:32.3,r:2.2},{x:41.5,y:32.5,r:2.2},{x:49.7,y:32.4,r:2.2},
-    {x:57.8,y:32.5,r:2.2},{x:66.1,y:32.3,r:2.2},{x:74.3,y:32.5,r:2.2},
-    {x:82.5,y:32.3,r:2.2},{x:89.8,y:32.5,r:2.2}
+  const top = [
+    {x:9.0,y:34.5},{x:17.4,y:34.5},{x:25.4,y:34.5},
+    {x:33.4,y:34.5},{x:41.9,y:34.5},{x:50.0,y:34.5},
+    {x:58.2,y:34.5},{x:66.9,y:34.4},{x:74.9,y:34.4},
+    {x:82.2,y:34.5},{x:90.2,y:34.5}
   ];
-  const outerLeft = [
-    {x:3.8,y:37.0,r:2.4},{x:3.8,y:44.3,r:2.4},{x:3.8,y:50.7,r:2.4},{x:3.8,y:57.6,r:2.4},
-    {x:3.8,y:64.7,r:2.4},{x:3.7,y:71.7,r:2.4},{x:3.7,y:78.8,r:2.4},{x:3.6,y:85.6,r:2.4}
+  const right = [
+    {x:95.8,y:37.0},{x:95.8,y:44.3},{x:95.9,y:50.7},{x:95.8,y:57.6},
+    {x:95.6,y:64.7},{x:95.6,y:71.7},{x:95.5,y:78.8},{x:95.8,y:85.6}
   ];
-  const outerRight = [
-    {x:95.8,y:37.0,r:2.4},{x:95.8,y:44.3,r:2.4},{x:95.9,y:50.7,r:2.4},{x:95.8,y:57.6,r:2.4},
-    {x:95.6,y:64.7,r:2.4},{x:95.6,y:71.7,r:2.4},{x:95.5,y:78.8,r:2.4},{x:95.8,y:85.6,r:2.4}
+  const bottom = [
+    {x:93.6,y:93.7},{x:84.6,y:94.2},{x:76.0,y:94.0},
+    {x:67.1,y:94.1},{x:58.7,y:94.0},{x:50.0,y:94.0},
+    {x:41.7,y:94.0},{x:32.6,y:94.1},{x:23.9,y:94.0},
+    {x:15.1,y:94.0},{x:5.8,y:93.7}
   ];
-  const outerBottom = [
-    {x:5.8,y:93.7,r:2.4},{x:15.1,y:94.0,r:2.4},{x:23.9,y:94.0,r:2.4},
-    {x:32.6,y:94.1,r:2.4},{x:41.7,y:94.0,r:2.4},{x:50.0,y:94.0,r:2.4},
-    {x:58.7,y:94.0,r:2.4},{x:67.1,y:94.1,r:2.4},{x:76.0,y:94.0,r:2.4},
-    {x:84.6,y:94.2,r:2.4},{x:93.6,y:93.7,r:2.4}
-  ];
-  const innerTop = [
-    {x:9.0,y:34.5,r:1.4},{x:17.4,y:34.5,r:1.4},{x:25.4,y:34.5,r:1.4},
-    {x:33.4,y:34.5,r:1.4},{x:41.9,y:34.5,r:1.4},{x:50.0,y:34.5,r:1.4},
-    {x:58.2,y:34.5,r:1.4},{x:66.9,y:34.4,r:1.4},{x:74.9,y:34.4,r:1.4},
-    {x:82.2,y:34.5,r:1.4},{x:90.2,y:34.5,r:1.4}
+  const left = [
+    {x:3.6,y:85.6},{x:3.7,y:78.8},{x:3.7,y:71.7},{x:3.8,y:64.7},
+    {x:3.8,y:57.6},{x:3.8,y:50.7},{x:3.8,y:44.3},{x:3.8,y:37.0}
   ];
 
-  const outerRing = [
-    ...outerTop, ...outerRight, ...outerBottom.slice().reverse(), ...outerLeft.slice().reverse()
-  ];
-
-  let outerPos = 0;
-
-  function buildMask(ring, pos, count) {
-    const frW = frameOn.offsetWidth;
-    const parts = [];
-    for (let i = 0; i < count; i++) {
-      const b = ring[(pos + i) % ring.length];
-      const rpx = b.r / 100 * frW;
-      parts.push(`radial-gradient(circle ${rpx}px at ${b.x}% ${b.y}%, black 70%, transparent 100%)`);
-    }
-    return parts;
-  }
-
-  let innerPos = 0;
+  const ring = [...top, ...right, ...bottom, ...left];
+  let pos = 0;
 
   function chaseStep() {
-    const masks = [
-      ...buildMask(outerRing, outerPos, 5),
-      ...buildMask(innerTop, innerPos, 3)
-    ];
+    const frW = frameOn.offsetWidth;
+    if (!frW) return;
+    const masks = [];
+    for (let i = 0; i < 3; i++) {
+      const b = ring[(pos + i) % ring.length];
+      const rpx = frW * 0.025;
+      masks.push(`radial-gradient(circle ${rpx}px at ${b.x}% ${b.y}%, black 70%, transparent 100%)`);
+    }
     const m = masks.join(', ');
     frameOn.style.webkitMaskImage = m;
     frameOn.style.maskImage = m;
-    outerPos = (outerPos + 1) % outerRing.length;
-    innerPos = (innerPos + 1) % innerTop.length;
+    pos = (pos + 1) % ring.length;
   }
 
   let chaseInterval = setInterval(chaseStep, 70);
@@ -1973,8 +1954,7 @@ document.addEventListener('input', (e) => {
     frameOn.classList.add('win');
     setTimeout(() => {
       frameOn.classList.remove('win');
-      outerPos = 0;
-      innerPos = 0;
+      pos = 0;
       chaseInterval = setInterval(chaseStep, 70);
     }, 3000);
   };
