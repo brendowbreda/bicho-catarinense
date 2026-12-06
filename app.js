@@ -554,6 +554,7 @@ function showRoletinhaResult(betType, result) {
       if (window.slotLightsWin) window.slotLightsWin();
     } else {
       toast('Não foi dessa vez, tente novamente!', 'error');
+      if (window.slotLightsLose) window.slotLightsLose();
     }
   }, 300);
 }
@@ -1967,6 +1968,19 @@ document.addEventListener('input', (e) => {
     frameOn.classList.add('win');
     setTimeout(() => {
       frameOn.classList.remove('win');
+      pos = 0;
+      chaseInterval = setInterval(chaseStep, 70);
+    }, 3000);
+  };
+
+  window.slotLightsLose = function() {
+    clearInterval(chaseInterval);
+    frameOn.classList.add('lose');
+    const wrap = frameOn.closest('.slot-machine-wrap');
+    if (wrap) wrap.classList.add('lose-glow');
+    setTimeout(() => {
+      frameOn.classList.remove('lose');
+      if (wrap) wrap.classList.remove('lose-glow');
       pos = 0;
       chaseInterval = setInterval(chaseStep, 70);
     }, 3000);

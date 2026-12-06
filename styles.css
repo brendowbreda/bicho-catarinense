@@ -1392,6 +1392,22 @@ img { max-width: 100%; display: block; }
   0% { opacity: 0.6; }
   100% { opacity: 1; }
 }
+.slot-frame-on.lose {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  animation: frameLoseFlash 0.3s ease-in-out infinite alternate;
+}
+@keyframes frameLoseFlash {
+  0% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+.slot-machine-wrap.lose-glow {
+  animation: loseGlow 0.4s ease-in-out infinite alternate;
+}
+@keyframes loseGlow {
+  0% { box-shadow: 0 0 20px 8px rgba(210,30,30,0.3); }
+  100% { box-shadow: 0 0 40px 18px rgba(210,30,30,0.75); }
+}
 .slot-arc-logo {
   position: absolute;
   top: 14%;
