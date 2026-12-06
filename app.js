@@ -680,7 +680,7 @@ function renderSlotBichosGrid() {
   container.innerHTML = APP_CONFIG.animals.map(a => {
     return `<div class="bicho-slot-card">
       <img src="${a.img}" alt="${a.name}">
-      <div class="bicho-slot-id">${String(a.id).padStart(2, "0")}</div>
+      <div class="bicho-slot-id ${a.id % 2 === 0 ? 'num-par' : 'num-impar'}">${String(a.id).padStart(2, "0")}</div>
       <div class="bicho-slot-name">${a.name}</div>
     </div>`;
   }).join("");
