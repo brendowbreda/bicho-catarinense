@@ -1963,11 +1963,16 @@ document.addEventListener('input', (e) => {
 
   let chaseInterval = setInterval(chaseStep, 70);
 
+  const frameGreen = document.getElementById('slot-frame-green');
+  const frameRed = document.getElementById('slot-frame-red');
+
   window.slotLightsWin = function() {
     clearInterval(chaseInterval);
-    frameOn.classList.add('win');
+    frameOn.style.display = 'none';
+    if (frameGreen) frameGreen.classList.add('active');
     setTimeout(() => {
-      frameOn.classList.remove('win');
+      if (frameGreen) frameGreen.classList.remove('active');
+      frameOn.style.display = '';
       pos = 0;
       chaseInterval = setInterval(chaseStep, 70);
     }, 3000);
@@ -1975,12 +1980,11 @@ document.addEventListener('input', (e) => {
 
   window.slotLightsLose = function() {
     clearInterval(chaseInterval);
-    frameOn.classList.add('lose');
-    const wrap = frameOn.closest('.slot-machine-wrap');
-    if (wrap) wrap.classList.add('lose-glow');
+    frameOn.style.display = 'none';
+    if (frameRed) frameRed.classList.add('active');
     setTimeout(() => {
-      frameOn.classList.remove('lose');
-      if (wrap) wrap.classList.remove('lose-glow');
+      if (frameRed) frameRed.classList.remove('active');
+      frameOn.style.display = '';
       pos = 0;
       chaseInterval = setInterval(chaseStep, 70);
     }, 3000);
