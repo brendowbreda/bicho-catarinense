@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=177">
+  <link rel="stylesheet" href="styles.css?v=179">
 </head>
 <body>
 
@@ -390,19 +390,17 @@
 
         <!-- ===== ROLETA WHEEL (18x) ===== -->
         <div id="view-roleta-wheel" class="hidden">
-          <div class="roletinha-info-bar">
-            <div class="playing-badge"><span class="playing-dot"></span> <span id="live-count-wheel">282</span> jogando</div>
-            <div class="winner-ticker" id="winner-ticker-wheel">Ana L. ganhou <strong style="color:var(--green)">R$ 180,00</strong> na Roleta</div>
+          <div class="roletinha-info-bar" style="justify-content:center">
+            <div class="winner-ticker" id="winner-ticker-wheel" style="text-align:center">Ana L. ganhou <strong style="color:var(--green)">R$ 180,00</strong> no Galo</div>
           </div>
           <div class="roleta-wheel-game">
-            <div class="roleta-wheel-title">Roletinha</div>
-            <div class="roleta-wheel-subtitle">Escolha um bicho:</div>
+            <div class="roleta-wheel-subtitle" style="font-weight:700">Escolha um bicho:</div>
             <div class="roleta-selector-wrap" id="wheel-selector-wrap">
               <div class="roleta-selector" id="wheel-selector"></div>
             </div>
             <p class="roleta-deslize" style="color:rgba(255,255,255,0.6);text-align:center;font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;margin:0.5rem 0;">‹ deslize para ver outros bichos ›</p>
             <div class="wheel-bet-section">
-              <div class="wheel-bet-label">Defina o valor da aposta:</div>
+              <div class="wheel-bet-label">Valor da aposta:</div>
               <div class="wheel-chips">
                 <button class="wheel-chip" onclick="setWheelBet(1)">R$1,00</button>
                 <button class="wheel-chip" onclick="setWheelBet(5)">R$5,00</button>
@@ -1094,6 +1092,6 @@
 </div><!-- /app-viewport -->
 
 <script src="config.js?v=6"></script>
-<script src="app.js?v=85"></script>
+<script src="app.js?v=86"></script>
 </body>
 </html>

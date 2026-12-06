@@ -1832,9 +1832,7 @@ function initWheelSelectorScroll(wrap, selector, animals) {
     items.forEach(el => el.classList.toggle('selected', parseInt(el.dataset.idx) === idx));
     const selItem = items[n * 2 + idx];
     if (selItem) {
-      wrap.style.scrollBehavior = 'auto';
-      wrap.scrollLeft = selItem.offsetLeft + selItem.offsetWidth / 2 - wrap.clientWidth / 2;
-      wrap.style.scrollBehavior = '';
+      wrap.scrollTo({ left: selItem.offsetLeft + selItem.offsetWidth / 2 - wrap.clientWidth / 2, behavior: 'smooth' });
     }
   });
 

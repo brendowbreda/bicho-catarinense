@@ -4367,31 +4367,35 @@ img { max-width: 100%; display: block; }
   display: flex;
   gap: 0.5rem;
   width: max-content;
+  padding: 0 calc(50% - 42px);
 }
 
 .wheel-sel {
-  width: 60px;
-  height: 60px;
+  width: 80px;
+  height: 80px;
   flex-shrink: 0;
-  border-radius: 10px;
+  border-radius: 12px;
   background: rgba(255,255,255,0.1);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   border: 2px solid transparent;
-  transition: border-color 0.2s, background 0.2s;
+  transition: all 0.25s ease;
 }
 
 .wheel-sel img {
-  width: 50px;
-  height: 50px;
+  width: 68px;
+  height: 68px;
   object-fit: contain;
+  transition: transform 0.25s ease;
 }
 
 .wheel-sel.selected {
-  border-color: var(--green);
+  border-color: rgba(255,255,255,0.6);
   background: rgba(255,255,255,0.2);
+  transform: scale(1.15);
+  box-shadow: 0 0 12px rgba(255,255,255,0.3);
 }
 
 .wheel-bet-section {
