@@ -3620,6 +3620,14 @@ img { max-width: 100%; display: block; }
   border-radius: 50%;
   background: #ffd700;
   box-shadow: 0 0 8px rgba(255,215,0,0.7);
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.roleta-wheel.win-flash .roleta-dot {
+  animation: dotGreenFlash 0.3s ease-in-out infinite alternate;
+}
+@keyframes dotGreenFlash {
+  0% { background: #22c55e; box-shadow: 0 0 6px rgba(34,197,94,0.4); }
+  100% { background: #4ade80; box-shadow: 0 0 14px rgba(74,222,128,0.9); }
 }
 
 .roleta-spin-btn {
@@ -4393,10 +4401,10 @@ img { max-width: 100%; display: block; }
 }
 
 .wheel-sel.selected {
-  border-color: rgba(255,255,255,0.6);
-  background: rgba(255,255,255,0.2);
+  border-color: #ffd700;
+  background: rgba(255,215,0,0.15);
   transform: scale(1.12);
-  box-shadow: 0 0 16px rgba(255,255,255,0.35);
+  box-shadow: none;
 }
 
 #wheel-half-wrap .roleta-wheel-clip {
@@ -4416,6 +4424,12 @@ img { max-width: 100%; display: block; }
 }
 #wheel-half-wrap .roleta-pointer {
   font-size: 2.8rem;
+}
+#wheel-half-wrap .roleta-animal {
+  width: 90px;
+  height: 90px;
+  left: calc(50% - 45px);
+  top: calc(50% - 45px);
 }
 
 .wheel-bet-section {

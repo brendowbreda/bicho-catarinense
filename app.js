@@ -1773,11 +1773,11 @@ function initWheelGame() {
     const angle = sliceDeg * i;
     const isGolden = i === totalSlots - 1;
     if (!isGolden && i < animals.length) {
-      wheelHtml += `<div class="roleta-animal" style="transform:rotate(${angle}deg) translateY(-390px)"><img src="${animals[i].img}" alt="${animals[i].name}"></div>`;
+      wheelHtml += `<div class="roleta-animal" style="transform:rotate(${angle}deg) translateY(-420px)"><img src="${animals[i].img}" alt="${animals[i].name}"></div>`;
     } else if (isGolden) {
-      wheelHtml += `<div class="roleta-animal roleta-golden" style="transform:rotate(${angle}deg) translateY(-390px)"><span>50x</span></div>`;
+      wheelHtml += `<div class="roleta-animal roleta-golden" style="transform:rotate(${angle}deg) translateY(-420px)"><span>50x</span></div>`;
     }
-    wheelHtml += `<div class="roleta-dot" style="transform:rotate(${angle + halfSlice}deg) translateY(-430px)"></div>`;
+    wheelHtml += `<div class="roleta-dot" style="transform:rotate(${angle + halfSlice}deg) translateY(-460px)"></div>`;
   }
   wheel.innerHTML = wheelHtml;
   wheel.classList.add('idle-spin');
@@ -1893,9 +1893,13 @@ function girarRoletaWheel() {
     if (won) {
       const prize = amount * 18;
       showToast(`Você ganhou R$ ${prize.toFixed(2).replace('.', ',')}! (18x)`, 'success');
+      wheel.classList.add('win-flash');
+      setTimeout(() => wheel.classList.remove('win-flash'), 3000);
     } else if (isGold) {
       const prize = amount * 50;
       showToast(`DOURADO! Você ganhou R$ ${prize.toFixed(2).replace('.', ',')}! (50x)`, 'success');
+      wheel.classList.add('win-flash');
+      setTimeout(() => wheel.classList.remove('win-flash'), 3000);
     } else {
       showToast('Não foi dessa vez, tente novamente!', 'error');
     }
