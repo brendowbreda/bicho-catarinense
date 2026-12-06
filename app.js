@@ -13,6 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderResults();
   renderBichoGrid("bicho-animal-grid");
   renderBichosGallery();
+  renderSlotBichosGrid();
   renderCotacoes();
   initLanding();
 
@@ -671,6 +672,24 @@ function renderBichosGallery() {
   `
     )
     .join("");
+}
+
+function renderSlotBichosGrid() {
+  const container = document.getElementById("bichos-grid-slot");
+  if (!container) return;
+  container.innerHTML = APP_CONFIG.animals.map(a => {
+    const nums = a.numbers.split("-").map(n => {
+      const v = parseInt(n, 10);
+      const cls = v % 2 === 0 ? "num-par" : "num-impar";
+      return `<span class="${cls}">${n}</span>`;
+    }).join("");
+    return `<div class="bicho-slot-card">
+      <img src="${a.img}" alt="${a.name}">
+      <div class="bicho-slot-id">${String(a.id).padStart(2, "0")}</div>
+      <div class="bicho-slot-name">${a.name}</div>
+      <div class="bicho-slot-nums">${nums}</div>
+    </div>`;
+  }).join("");
 }
 
 function selectAnimal(id, el, containerId) {
