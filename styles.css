@@ -4641,7 +4641,8 @@ img { max-width: 100%; display: block; }
   overflow: hidden;
 }
 .roletinha-logo-wrap {
-  text-align: center;
+  display: flex;
+  justify-content: center;
   margin-bottom: 0.5rem;
   padding: 0 0.75rem;
 }
