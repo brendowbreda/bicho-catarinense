@@ -130,38 +130,15 @@ function openView(view) {
     subHeader.classList.remove("hidden");
     if (saldoBar) saldoBar.classList.add("hidden");
     if (homeActions) homeActions.classList.add("hidden");
-    titleEl.textContent = titles[view] || view;
+    titleEl.textContent = '';
 
-    const headerColors = {
-      carteira: "var(--green)",
-      recarga: "var(--green)",
-      saque: "#C0392B",
-      jogos: "var(--blue)",
-      "apostar-bicho": "var(--blue)",
-      "bichos-lista": "#C0392B",
-      "roleta-menu": "#C0392B",
-      roletinha: "#B8860B",
-      "roleta-wheel": "#C0392B",
-      bingo: "#4A2078",
-      raspadinha: "#C0392B",
-      cotacoes: "var(--green)",
-    };
-    const whiteHeaders = ['notificacoes','configuracoes','config-pessoal','config-acesso','config-endereco'];
     const backBtn = subHeader.querySelector('.sub-header-back');
     const menuBtn = subHeader.querySelector('.sub-header-menu');
-    if (whiteHeaders.includes(view)) {
-      subHeader.style.background = '#fff';
-      subHeader.style.color = 'var(--fg)';
-      subHeader.style.borderBottom = '1px solid var(--border)';
-      if (backBtn) backBtn.style.color = 'var(--fg)';
-      if (menuBtn) menuBtn.style.color = 'var(--fg)';
-    } else {
-      subHeader.style.background = headerColors[view] || "var(--blue)";
-      subHeader.style.color = '#fff';
-      subHeader.style.borderBottom = 'none';
-      if (backBtn) backBtn.style.color = '#fff';
-      if (menuBtn) menuBtn.style.color = '#fff';
-    }
+    subHeader.style.background = '#fff';
+    subHeader.style.color = 'var(--fg)';
+    subHeader.style.borderBottom = '1px solid var(--border)';
+    if (backBtn) backBtn.style.color = 'var(--fg)';
+    if (menuBtn) menuBtn.style.color = 'var(--fg)';
   }
 }
 
