@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=202">
+  <link rel="stylesheet" href="styles.css?v=203">
 </head>
 <body>
 
@@ -926,20 +926,16 @@
                   <button class="bingo-chip" onclick="setBingoQty(20)">20</button>
                   <button class="bingo-chip" onclick="setBingoQty(30)">30</button>
                   <button class="bingo-chip" onclick="setBingoQty(50)">50</button>
-                </div>
-                <div class="bingo-buy-footer">
                   <div class="bingo-qty-control">
                     <button class="bingo-qty-btn" onclick="changeBingoQty(-1)">−</button>
                     <span class="bingo-qty-value" id="bingo-qty">1</span>
                     <button class="bingo-qty-btn" onclick="changeBingoQty(1)">+</button>
                   </div>
-                  <div class="bingo-total">
-                    <span class="bingo-total-label">TOTAL</span>
-                    <span class="bingo-total-value" id="bingo-total">R$ 0,50</span>
-                  </div>
-                  <button class="bingo-comprar-btn" onclick="compraBingoCartelas()">🎱 COMPRAR</button>
                 </div>
-                <div class="bingo-price-note">R$ 0,50 por cartela</div>
+                <div class="bingo-buy-footer">
+                  <span class="bingo-total-value" id="bingo-total">R$ 0,50</span>
+                  <button class="bingo-comprar-btn" onclick="compraBingoCartelas()">COMPRAR</button>
+                </div>
               </div>
               <!-- My cards (pre-game) -->
               <div id="bingo-my-cards-pre" class="bingo-my-cards hidden"></div>
