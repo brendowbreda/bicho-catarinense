@@ -99,7 +99,7 @@ function openView(view) {
     carteira: "Minha Carteira",
     jogos: "Jogo do Bicho",
     "apostar-bicho": "Apostar — Bicho",
-    "roleta-menu": "Roletinha",
+    "roleta-menu": "Slots",
     roletinha: "Slots",
     "roleta-wheel": "Roletinha",
     recarga: "Recarga PIX",
