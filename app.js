@@ -1406,7 +1406,6 @@ function bingoEndGame() {
   if (el("bingo-live-info")) el("bingo-live-info")?.classList.add("hidden");
   document.querySelector('.bingo-live-info')?.classList.add('hidden');
   document.querySelector('.bingo-drawn-section')?.classList.add('hidden');
-  document.querySelector('.bingo-letters')?.classList.add('hidden');
   if (el("bingo-no-cards")) el("bingo-no-cards").classList.add("hidden");
   document.getElementById("bingo-my-cards-live")?.classList.add("hidden");
   document.querySelector('.bingo-players-section')?.classList.add('hidden');
@@ -1423,7 +1422,6 @@ function bingoEndGame() {
     if (el("bingo-current-ball")) el("bingo-current-ball").classList.remove("hidden");
     document.querySelector('.bingo-live-info')?.classList.remove('hidden');
     document.querySelector('.bingo-drawn-section')?.classList.remove('hidden');
-    document.querySelector('.bingo-letters')?.classList.remove('hidden');
     document.querySelector('.bingo-players-section')?.classList.remove('hidden');
     document.querySelector('.bingo-live-header')?.classList.remove('hidden');
 
