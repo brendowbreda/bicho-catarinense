@@ -1759,27 +1759,9 @@ function initWheelGame() {
   const wrap = document.getElementById('wheel-selector-wrap');
   if (wrap) initWheelSelectorScroll(wrap, selector, animals);
 
-  const halfSlice = sliceDeg / 2;
-  let gradientStops = [];
-  for (let i = 0; i < totalSlots; i++) {
-    const isGolden = i === totalSlots - 1;
-    const bg = isGolden ? '#ffd700' : (i % 2 === 0 ? '#2d2757' : '#3a3170');
-    gradientStops.push(`${bg} ${sliceDeg * i}deg, ${bg} ${sliceDeg * (i + 1)}deg`);
-  }
-  wheel.style.background = `conic-gradient(from -${halfSlice}deg, ${gradientStops.join(', ')})`;
-
-  let wheelHtml = '';
-  for (let i = 0; i < totalSlots; i++) {
-    const angle = sliceDeg * i;
-    const isGolden = i === totalSlots - 1;
-    if (!isGolden && i < animals.length) {
-      wheelHtml += `<div class="roleta-animal" style="transform:rotate(${angle}deg) translateY(-420px)"><img src="${animals[i].img}" alt="${animals[i].name}"></div>`;
-    } else if (isGolden) {
-      wheelHtml += `<div class="roleta-animal roleta-golden" style="transform:rotate(${angle}deg) translateY(-420px)"></div>`;
-    }
-    wheelHtml += `<div class="roleta-dot" style="transform:rotate(${angle + halfSlice}deg) translateY(-460px)"></div>`;
-  }
-  wheel.innerHTML = wheelHtml;
+  wheel.style.background = 'none';
+  wheel.innerHTML = '';
+  wheel.classList.add('wheel-image');
   wheel.classList.add('idle-spin');
 
   updateLiveCount();
@@ -1856,7 +1838,7 @@ function updateWheelPreview() {
 function girarRoletaWheel() {
   if (wheelSpinning) return;
   if (!wheelSelectorLocked) {
-    showToast('Escolha um bicho primeiro!', 'error');
+    toast('Escolha um bicho primeiro!', 'error');
     return;
   }
   wheelSpinning = true;
@@ -1866,7 +1848,8 @@ function girarRoletaWheel() {
   const winnerIdx = Math.floor(Math.random() * totalSlots);
   const isGolden = winnerIdx === totalSlots - 1;
   const animals = APP_CONFIG.animals;
-  const targetAngle = -(sliceDeg * winnerIdx) + 180;
+  const imageSlot = isGolden ? 0 : (winnerIdx + 1);
+  const targetAngle = 180 - sliceDeg * imageSlot;
 
   const currentAngle = getWheelAngle(wheel);
   wheel.classList.remove('idle-spin');
@@ -1892,16 +1875,16 @@ function girarRoletaWheel() {
     const isGold = isGolden;
     if (won) {
       const prize = amount * 18;
-      showToast(`Você ganhou R$ ${prize.toFixed(2).replace('.', ',')}! (18x)`, 'success');
+      toast(`Você ganhou R$ ${prize.toFixed(2).replace('.', ',')}! (18x)`, 'success');
       wheel.classList.add('win-flash');
       setTimeout(() => wheel.classList.remove('win-flash'), 3000);
     } else if (isGold) {
       const prize = amount * 50;
-      showToast(`DOURADO! Você ganhou R$ ${prize.toFixed(2).replace('.', ',')}! (50x)`, 'success');
+      toast(`DOURADO! Você ganhou R$ ${prize.toFixed(2).replace('.', ',')}! (50x)`, 'success');
       wheel.classList.add('win-flash');
       setTimeout(() => wheel.classList.remove('win-flash'), 3000);
     } else {
-      showToast('Não foi dessa vez, tente novamente!', 'error');
+      toast('Não foi dessa vez, tente novamente!', 'error');
     }
     btn.disabled = false;
     wheel.style.transition = 'none';
