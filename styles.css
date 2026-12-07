@@ -4384,27 +4384,53 @@ img { max-width: 100%; display: block; }
   height: 105px;
   flex-shrink: 0;
   border-radius: 14px;
-  background: rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.12);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   border: 2px solid transparent;
-  transition: all 0.25s ease;
+  transition: background 0.25s ease, border-color 0.25s ease;
 }
 
 .wheel-sel img {
   width: 88px;
   height: 88px;
   object-fit: contain;
-  transition: transform 0.25s ease;
 }
 
 .wheel-sel.selected {
   border-color: #ffd700;
-  background: rgba(255,215,0,0.15);
-  transform: scale(1.12);
-  box-shadow: none;
+  background: rgba(255,215,0,0.45);
+}
+
+.wheel-step {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.wheel-step-number {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #ffd700;
+  color: #1a1040;
+  font-weight: 900;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.wheel-step-text {
+  color: #fff;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+.wheel-step-text span {
+  color: rgba(255,255,255,0.6);
+  font-size: 0.8125rem;
 }
 
 #wheel-half-wrap .roleta-wheel-clip {

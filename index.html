@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=184">
+  <link rel="stylesheet" href="styles.css?v=185">
 </head>
 <body>
 
@@ -394,13 +394,18 @@
             <div class="winner-ticker" id="winner-ticker-wheel" style="text-align:center">Ana L. ganhou <strong style="color:var(--green)">R$ 180,00</strong> no Galo</div>
           </div>
           <div class="roleta-wheel-game">
-            <div class="roleta-wheel-subtitle" style="font-weight:700">Escolha um bicho:</div>
+            <div class="wheel-step">
+              <div class="wheel-step-number">1</div>
+              <div class="wheel-step-text"><strong>Escolha seu bicho da sorte</strong><br><span>Deslize e selecione o bicho que vai te dar sorte</span></div>
+            </div>
             <div class="roleta-selector-wrap" id="wheel-selector-wrap">
               <div class="roleta-selector" id="wheel-selector"></div>
             </div>
-            <p class="roleta-deslize" style="color:rgba(255,255,255,0.6);text-align:center;font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;margin:0.5rem 0;">‹ deslize para ver outros bichos ›</p>
+            <div class="wheel-step" style="margin-top:0.75rem">
+              <div class="wheel-step-number">2</div>
+              <div class="wheel-step-text"><strong>Defina o valor da aposta</strong><br><span>Se acertar o bicho, você ganha 18x o valor apostado!</span></div>
+            </div>
             <div class="wheel-bet-section">
-              <div class="wheel-bet-label">Valor da aposta:</div>
               <div class="wheel-chips">
                 <button class="wheel-chip" onclick="setWheelBet(1)">R$1,00</button>
                 <button class="wheel-chip" onclick="setWheelBet(5)">R$5,00</button>
