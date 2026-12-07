@@ -4466,14 +4466,14 @@ img { max-width: 100%; display: block; }
   top: -730px;
 }
 .roleta-inverted {
-  margin-top: 100px;
+  margin-top: 60px;
 }
 #wheel-half-wrap .roleta-spin-img {
   position: absolute;
-  top: -100px;
+  top: -55px;
   left: 50%;
   transform: translateX(-50%);
-  width: 180px;
+  width: 220px;
   height: auto;
   cursor: pointer;
   z-index: 10;
