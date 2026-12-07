@@ -1060,6 +1060,21 @@ const BINGO_NAMES = [
   "Yasmin R.","Zélia F.","Emanuel P.","Lavínia B.","Yuri S."
 ];
 
+function bingoSpeak(text) {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'pt-BR';
+  utter.rate = 0.95;
+  utter.pitch = 1.2;
+  const voices = speechSynthesis.getVoices();
+  const fem = voices.find(v => v.lang.startsWith('pt') && /female|feminino|luciana|francisca/i.test(v.name))
+    || voices.find(v => v.lang.startsWith('pt-BR'))
+    || voices.find(v => v.lang.startsWith('pt'));
+  if (fem) utter.voice = fem;
+  speechSynthesis.speak(utter);
+}
+
 function bingoGetNextDraw() {
   const now = new Date();
   const m = now.getMinutes();
@@ -1124,6 +1139,7 @@ function bingoInit() {
   bingoUpdatePregame();
   if (BINGO.drawTimer) clearInterval(BINGO.drawTimer);
   BINGO.drawTimer = setInterval(bingoTick, 1000);
+  if ('speechSynthesis' in window) speechSynthesis.getVoices();
 }
 
 function bingoTick() {
@@ -1270,6 +1286,7 @@ function bingoStartGame() {
     BINGO.drawnBalls.push(ball);
     ballIndex++;
 
+    bingoSpeak("Bola " + ball);
     if (el("bingo-current-ball")) el("bingo-current-ball").textContent = String(ball).padStart(2, '0');
     if (el("bingo-drawn-count")) el("bingo-drawn-count").textContent = String(BINGO.drawnBalls.length);
     if (el("bingo-drawn-new")) el("bingo-drawn-new").textContent = "+1";
