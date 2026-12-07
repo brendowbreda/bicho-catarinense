@@ -2119,6 +2119,8 @@ function initWheelGame() {
 
   updateLiveCount();
   updateWheelPreview();
+  const firstChip = document.querySelector('.wheel-chip');
+  if (firstChip) firstChip.classList.add('active');
 }
 
 function initWheelSelectorScroll(wrap, selector, animals) {
