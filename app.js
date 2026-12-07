@@ -1339,7 +1339,6 @@ function bingoRenderPlayers() {
 function bingoEndGame() {
   BINGO.isLive = false;
   const el = (id) => document.getElementById(id);
-  if (el("bingo-live-sub")) el("bingo-live-sub").textContent = "Sorteio finalizado!";
 
   const myCards = BINGO.myCards.filter(c => c.drawId === BINGO.currentDrawId);
   myCards.forEach(c => {
@@ -1351,14 +1350,67 @@ function bingoEndGame() {
 
   BINGO.myCards = BINGO.myCards.filter(c => c.drawId !== BINGO.currentDrawId);
 
+  const allPlayers = [...BINGO.fakePlayers];
+  allPlayers.sort((a, b) => {
+    const hA = a.card.filter(n => BINGO.drawnBalls.includes(n)).length;
+    const hB = b.card.filter(n => BINGO.drawnBalls.includes(n)).length;
+    return hB - hA;
+  });
+
+  const kenoWinners = allPlayers.slice(0, 2 + Math.floor(Math.random() * 2));
+  const kuadraWinners = [allPlayers[kenoWinners.length]].filter(Boolean);
+  const kinaWinners = [allPlayers[kenoWinners.length + 1]].filter(Boolean);
+
+  function renderWinners(list, prize) {
+    return list.map(p => '<div class="bingo-end-winner">' +
+      '<span class="bingo-end-winner-code">' + p.id + '</span>' +
+      '<span class="bingo-end-winner-name">' + p.name + '</span>' +
+      '<span class="bingo-end-winner-prize">R$ ' + prize + '</span></div>').join('');
+  }
+
+  const next = bingoGetNextDraw();
+  const nextTime = bingoFormatTime(next);
+
+  const endHTML = '<div class="bingo-end-trophy">🏆</div>' +
+    '<div class="bingo-end-title">SORTEIO ENCERRADO</div>' +
+    '<div class="bingo-end-category"><div class="bingo-end-cat-title">KENO · ' + kenoWinners.length + ' GANHADOR' + (kenoWinners.length > 1 ? 'ES' : '') + ' · PRÊMIO CHEIO PARA CADA UM</div>' + renderWinners(kenoWinners, '500,00') + '</div>' +
+    '<div class="bingo-end-category"><div class="bingo-end-cat-title">KUADRA · ' + kuadraWinners.length + ' GANHADOR · PRÊMIO CHEIO PARA CADA UM</div>' + renderWinners(kuadraWinners, '20,00') + '</div>' +
+    '<div class="bingo-end-category"><div class="bingo-end-cat-title">KINA · ' + kinaWinners.length + ' GANHADOR · PRÊMIO CHEIO PARA CADA UM</div>' + renderWinners(kinaWinners, '50,00') + '</div>' +
+    '<div class="bingo-end-next">Próximo sorteio: Hoje às ' + nextTime + '</div>';
+
+  if (el("bingo-live-sub")) el("bingo-live-sub").textContent = "Sorteio finalizado!";
+  if (el("bingo-current-ball")) el("bingo-current-ball").classList.add("hidden");
+  if (el("bingo-live-info")) el("bingo-live-info")?.classList.add("hidden");
+  document.querySelector('.bingo-live-info')?.classList.add('hidden');
+  document.querySelector('.bingo-drawn-section')?.classList.add('hidden');
+  document.querySelector('.bingo-letters')?.classList.add('hidden');
+  if (el("bingo-no-cards")) el("bingo-no-cards").classList.add("hidden");
+  document.getElementById("bingo-my-cards-live")?.classList.add("hidden");
+  document.querySelector('.bingo-players-section')?.classList.add('hidden');
+  document.querySelector('.bingo-live-header')?.classList.add('hidden');
+
+  const endScreen = el("bingo-end-screen");
+  if (endScreen) {
+    endScreen.innerHTML = endHTML;
+    endScreen.classList.remove("hidden");
+  }
+
   setTimeout(() => {
+    if (endScreen) { endScreen.classList.add("hidden"); endScreen.innerHTML = ""; }
+    if (el("bingo-current-ball")) el("bingo-current-ball").classList.remove("hidden");
+    document.querySelector('.bingo-live-info')?.classList.remove('hidden');
+    document.querySelector('.bingo-drawn-section')?.classList.remove('hidden');
+    document.querySelector('.bingo-letters')?.classList.remove('hidden');
+    document.querySelector('.bingo-players-section')?.classList.remove('hidden');
+    document.querySelector('.bingo-live-header')?.classList.remove('hidden');
+
     const pregame = document.getElementById("bingo-pregame");
     const live = document.getElementById("bingo-live");
     if (pregame) pregame.classList.remove("hidden");
     if (live) live.classList.add("hidden");
     bingoUpdatePregame();
     bingoRenderMyCardsPre();
-  }, 8000);
+  }, 12000);
 }
 
 function bingoGoBackToBuy() {

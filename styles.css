@@ -2623,6 +2623,68 @@ img { max-width: 100%; display: block; }
 #bingo-players-arrow.open {
   transform: rotate(180deg);
 }
+.bingo-end-screen {
+  padding: 2rem 1rem;
+  text-align: center;
+}
+.bingo-end-trophy {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+.bingo-end-title {
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 1px;
+  margin-bottom: 1.5rem;
+}
+.bingo-end-category {
+  border-top: 1px solid rgba(255,255,255,0.15);
+  padding: 1rem 0;
+  text-align: left;
+}
+.bingo-end-cat-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.45);
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.5px;
+}
+.bingo-end-winner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+}
+.bingo-end-winner-code {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 6px;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.7);
+  font-family: monospace;
+}
+.bingo-end-winner-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  flex: 1;
+}
+.bingo-end-winner-prize {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--green);
+}
+.bingo-end-next {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.5);
+}
 
 /* ============ RASPADINHA ============ */
 
