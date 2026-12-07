@@ -3652,6 +3652,21 @@ img { max-width: 100%; display: block; }
 .roleta-spin-btn:active {
   transform: translateX(-50%) scale(0.95);
 }
+.roleta-spin-img {
+  position: absolute;
+  bottom: -55px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: auto;
+  cursor: pointer;
+  z-index: 10;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+  transition: transform 0.15s ease;
+}
+.roleta-spin-img:active {
+  transform: translateX(-50%) scale(0.95);
+}
 
 .roleta-overlay {
   display: none;
@@ -4341,7 +4356,7 @@ img { max-width: 100%; display: block; }
 /* ============ ROLETA WHEEL GAME ============ */
 
 .roleta-wheel-game {
-  background: #fff;
+  background: transparent;
   padding: 1rem 0 3.5rem;
   border-radius: 0;
   overflow: hidden;
@@ -4453,12 +4468,20 @@ img { max-width: 100%; display: block; }
 .roleta-inverted {
   margin-top: 70px;
 }
-#wheel-half-wrap .roleta-spin-btn {
-  width: 145px;
-  height: 145px;
-  font-size: 1.1rem;
+#wheel-half-wrap .roleta-spin-img {
+  position: absolute;
   top: -80px;
-  bottom: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: auto;
+  cursor: pointer;
+  z-index: 10;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+  transition: transform 0.15s ease;
+}
+#wheel-half-wrap .roleta-spin-img:active {
+  transform: translateX(-50%) scale(0.95);
 }
 #wheel-half-wrap .roleta-pointer {
   font-size: 3.2rem;
