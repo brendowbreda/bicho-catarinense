@@ -1310,6 +1310,14 @@ function bingoRenderMyCardsLive() {
   });
 }
 
+function toggleBingoPlayers() {
+  const list = document.getElementById("bingo-players-list");
+  const arrow = document.getElementById("bingo-players-arrow");
+  if (!list) return;
+  list.classList.toggle("hidden");
+  if (arrow) arrow.classList.toggle("open", !list.classList.contains("hidden"));
+}
+
 function bingoRenderPlayers() {
   const list = document.getElementById("bingo-players-list");
   const title = document.getElementById("bingo-players-title");
@@ -1321,7 +1329,7 @@ function bingoRenderPlayers() {
     return hitsB - hitsA;
   });
 
-  if (title) title.textContent = "Jogadores (" + sorted.length + ")";
+  if (title) title.innerHTML = "Jogadores (" + sorted.length + ") <span id='bingo-players-arrow' class='" + (list.classList.contains("hidden") ? "" : "open") + "'>&#9660;</span>";
   list.innerHTML = "";
   sorted.forEach(p => {
     list.innerHTML += bingoRenderCardHTML(p, p.name, p.price, BINGO.drawnBalls);

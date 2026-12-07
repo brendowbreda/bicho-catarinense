@@ -2610,6 +2610,18 @@ img { max-width: 100%; display: block; }
   color: rgba(255,255,255,0.5);
   text-transform: uppercase;
   margin-bottom: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+#bingo-players-arrow {
+  font-size: 0.75rem;
+  transition: transform 0.3s ease;
+}
+#bingo-players-arrow.open {
+  transform: rotate(180deg);
 }
 
 /* ============ RASPADINHA ============ */
