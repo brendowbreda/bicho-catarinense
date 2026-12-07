@@ -2559,11 +2559,13 @@ img { max-width: 100%; display: block; }
 /* Bingo Cards */
 .bingo-my-cards {
   padding: 0.75rem 1rem;
+  background: #fff;
+  border-radius: 14px 14px 0 0;
 }
 .bingo-my-cards-title {
   font-size: 0.875rem;
   font-weight: 800;
-  color: #8BC34A;
+  color: var(--green);
   text-transform: uppercase;
   margin-bottom: 0.5rem;
 }
@@ -2604,7 +2606,8 @@ img { max-width: 100%; display: block; }
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  background: #f0f2f5;
+  background: #fff;
+  border: 1px solid #e0e0e0;
   font-size: 0.8125rem;
   font-weight: 700;
   color: #333;
