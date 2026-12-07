@@ -1048,6 +1048,16 @@ const BINGO = {
   currentDrawId: 0,
 };
 
+function bingoSaveCards() {
+  try { localStorage.setItem('bingo_cards', JSON.stringify(BINGO.myCards)); } catch(e) {}
+}
+function bingoLoadCards() {
+  try {
+    const saved = localStorage.getItem('bingo_cards');
+    if (saved) BINGO.myCards = JSON.parse(saved);
+  } catch(e) {}
+}
+
 const BINGO_NAMES = [
   "Ana L.","Bruno S.","Carla M.","Diego R.","Elena P.","Fábio C.","Gabi T.",
   "Hugo N.","Iris F.","João D.","Karen B.","Lucas A.","Maria G.","Neto V.",
@@ -1127,7 +1137,9 @@ function bingoGenerateFakePlayers() {
 }
 
 function bingoInit() {
+  bingoLoadCards();
   bingoUpdatePregame();
+  bingoRenderMyCardsPre();
   if (BINGO.drawTimer) clearInterval(BINGO.drawTimer);
   BINGO.drawTimer = setInterval(bingoTick, 1000);
 }
@@ -1198,6 +1210,7 @@ function compraBingoCartelas() {
     BINGO.myCards.push({ id, card: bingoGenerateCard(), drawId: BINGO.currentDrawId });
   }
   toast(BINGO.qtyValue + " cartela(s) comprada(s)!", "success");
+  bingoSaveCards();
   bingoRenderMyCardsPre();
 }
 
@@ -1356,6 +1369,7 @@ function bingoEndGame() {
   });
 
   BINGO.myCards = BINGO.myCards.filter(c => c.drawId !== BINGO.currentDrawId);
+  bingoSaveCards();
 
   const allPlayers = [...BINGO.fakePlayers];
   allPlayers.sort((a, b) => {

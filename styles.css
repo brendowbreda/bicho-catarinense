@@ -2386,7 +2386,8 @@ img { max-width: 100%; display: block; }
 }
 
 .bingo-total-value {
-  font-size: 1.25rem;
+  flex: 1;
+  font-size: 1.5rem;
   font-weight: 900;
   color: var(--green);
 }
@@ -2397,7 +2398,7 @@ img { max-width: 100%; display: block; }
   border-radius: 12px;
   background: var(--green);
   color: #fff;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 800;
   border: none;
   cursor: pointer;
