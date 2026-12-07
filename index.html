@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=182">
+  <link rel="stylesheet" href="styles.css?v=183">
 </head>
 <body>
 
@@ -413,12 +413,12 @@
               </div>
               <div class="wheel-preview">Previsão de Ganhos: <strong style="color:var(--green)" id="wheel-preview-value">R$ 18,00</strong></div>
             </div>
-            <div class="roleta-half-wrap" id="wheel-half-wrap">
-              <div class="roleta-pointer">▼</div>
+            <div class="roleta-half-wrap roleta-inverted" id="wheel-half-wrap">
+              <button class="roleta-spin-btn" id="btn-girar-wheel" onclick="girarRoletaWheel()">GIRAR<br>ROLETA</button>
               <div class="roleta-wheel-clip">
                 <div class="roleta-wheel" id="roleta-wheel-game"></div>
               </div>
-              <button class="roleta-spin-btn" id="btn-girar-wheel" onclick="girarRoletaWheel()">GIRAR<br>ROLETA</button>
+              <div class="roleta-pointer">&#9650;</div>
             </div>
           </div>
         </div>
@@ -1092,6 +1092,6 @@
 </div><!-- /app-viewport -->
 
 <script src="config.js?v=6"></script>
-<script src="app.js?v=87"></script>
+<script src="app.js?v=88"></script>
 </body>
 </html>

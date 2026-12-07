@@ -1775,7 +1775,7 @@ function initWheelGame() {
     if (!isGolden && i < animals.length) {
       wheelHtml += `<div class="roleta-animal" style="transform:rotate(${angle}deg) translateY(-420px)"><img src="${animals[i].img}" alt="${animals[i].name}"></div>`;
     } else if (isGolden) {
-      wheelHtml += `<div class="roleta-animal roleta-golden" style="transform:rotate(${angle}deg) translateY(-420px)"><span>50x</span></div>`;
+      wheelHtml += `<div class="roleta-animal roleta-golden" style="transform:rotate(${angle}deg) translateY(-420px)"></div>`;
     }
     wheelHtml += `<div class="roleta-dot" style="transform:rotate(${angle + halfSlice}deg) translateY(-460px)"></div>`;
   }
@@ -1866,7 +1866,7 @@ function girarRoletaWheel() {
   const winnerIdx = Math.floor(Math.random() * totalSlots);
   const isGolden = winnerIdx === totalSlots - 1;
   const animals = APP_CONFIG.animals;
-  const targetAngle = -(sliceDeg * winnerIdx);
+  const targetAngle = -(sliceDeg * winnerIdx) + 180;
 
   const currentAngle = getWheelAngle(wheel);
   wheel.classList.remove('idle-spin');
