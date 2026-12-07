@@ -2325,16 +2325,17 @@ img { max-width: 100%; display: block; }
 }
 
 .bingo-chip {
-  min-width: 44px;
-  padding: 0.5rem 0.75rem;
+  flex: 1;
+  padding: 0.65rem 0.5rem;
   border-radius: 10px;
   border: 2px solid var(--border);
   background: #fff;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--fg);
   cursor: pointer;
   transition: all 0.15s;
+  text-align: center;
 }
 
 .bingo-chip.active {
