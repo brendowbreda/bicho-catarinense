@@ -1156,12 +1156,10 @@ function bingoUpdatePregame() {
   if (el("bingo-buy-date")) el("bingo-buy-date").textContent = timeStr;
   if (el("bingo-buy-id")) el("bingo-buy-id").textContent = drawStr;
 
-  const totalPlayers = BINGO.minPlayers + Math.floor(Math.random() * 8);
-  const keno = totalPlayers * BINGO.price * 10;
-  if (el("bingo-prize-kuadra")) el("bingo-prize-kuadra").textContent = "R$ " + formatMoney(keno * 0.05);
-  if (el("bingo-prize-kina")) el("bingo-prize-kina").textContent = "R$ " + formatMoney(keno * 0.075);
-  if (el("bingo-prize-keno")) el("bingo-prize-keno").textContent = "R$ " + formatMoney(keno);
-  if (el("bingo-principal")) el("bingo-principal").textContent = "R$ " + formatMoney(keno);
+  if (el("bingo-prize-kuadra")) el("bingo-prize-kuadra").textContent = "R$ 20,00";
+  if (el("bingo-prize-kina")) el("bingo-prize-kina").textContent = "R$ 50,00";
+  if (el("bingo-prize-keno")) el("bingo-prize-keno").textContent = "R$ 500,00";
+  if (el("bingo-principal")) el("bingo-principal").textContent = "R$ 500,00";
 }
 
 function setBingoQty(qty) {
