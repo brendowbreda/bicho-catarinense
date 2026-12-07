@@ -2209,9 +2209,18 @@ img { max-width: 100%; display: block; }
   min-height: 80vh;
 }
 
+.bingo-logo-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 1rem 1rem 0;
+}
+.bingo-logo {
+  width: 60%;
+  max-width: 240px;
+}
 .bingo-next-draw {
   text-align: center;
-  padding: 1.5rem 1rem 1rem;
+  padding: 0.5rem 1rem 1rem;
 }
 
 .bingo-next-label {
