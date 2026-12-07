@@ -1070,10 +1070,12 @@ const BINGO_NAMES = [
   "Yasmin R.","Zélia F.","Emanuel P.","Lavínia B.","Yuri S."
 ];
 
+let _bingoAudio = null;
 function bingoSpeak(num) {
-  const audio = new Audio('audio/bingo/' + num + '.m4a');
-  audio.volume = 1;
-  audio.play().catch(() => {});
+  if (_bingoAudio) { _bingoAudio.pause(); _bingoAudio = null; }
+  _bingoAudio = new Audio('audio/bingo/' + num + '.m4a');
+  _bingoAudio.volume = 1;
+  _bingoAudio.play().catch(() => {});
 }
 
 function bingoGetNextDraw() {
