@@ -2319,23 +2319,25 @@ img { max-width: 100%; display: block; }
 
 .bingo-qty-chips {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  flex-wrap: nowrap;
+  gap: 0.4rem;
   margin-bottom: 1.25rem;
+  align-items: center;
 }
 
 .bingo-chip {
   flex: 1;
-  padding: 0.65rem 0.5rem;
+  padding: 0.45rem 0;
   border-radius: 10px;
   border: 2px solid var(--border);
   background: #fff;
-  font-size: 1rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--fg);
   cursor: pointer;
   transition: all 0.15s;
   text-align: center;
+  min-width: 0;
 }
 
 .bingo-chip.active {
@@ -2347,22 +2349,27 @@ img { max-width: 100%; display: block; }
 .bingo-qty-control {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0;
   border: 2px solid var(--border);
   border-radius: 10px;
   overflow: hidden;
-  flex: 1;
+  flex-shrink: 0;
 }
 
 .bingo-qty-btn {
-  width: 36px;
-  height: 40px;
+  width: 32px;
+  height: 36px;
   border: none;
   background: none;
-  font-size: 1.25rem;
+  font-size: 1.1rem;
   font-weight: 700;
-  color: var(--fg);
   cursor: pointer;
+}
+.bingo-qty-btn.minus {
+  color: #D42027;
+}
+.bingo-qty-btn.plus {
+  color: var(--green);
 }
 
 .bingo-qty-value {
