@@ -4466,11 +4466,11 @@ img { max-width: 100%; display: block; }
   top: -730px;
 }
 .roleta-inverted {
-  margin-top: 70px;
+  margin-top: 100px;
 }
 #wheel-half-wrap .roleta-spin-img {
   position: absolute;
-  top: -80px;
+  top: -100px;
   left: 50%;
   transform: translateX(-50%);
   width: 180px;
@@ -4501,10 +4501,10 @@ img { max-width: 100%; display: block; }
 }
 
 .wheel-bet-section {
-  background: #fff;
-  border-radius: 16px;
-  padding: 1rem;
-  margin: 1rem 0;
+  background: transparent;
+  border-radius: 0;
+  padding: 1rem 0;
+  margin: 0;
 }
 
 .wheel-bet-label {
@@ -4525,7 +4525,7 @@ img { max-width: 100%; display: block; }
   padding: 0.5rem;
   border-radius: 20px;
   border: 1.5px solid var(--border);
-  background: #fff;
+  background: transparent;
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--fg);
@@ -4535,8 +4535,8 @@ img { max-width: 100%; display: block; }
 
 .wheel-chip.active {
   border-color: var(--green);
-  color: var(--green);
-  background: rgba(72,199,142,0.08);
+  color: #fff;
+  background: var(--green);
 }
 
 .wheel-input-row {
@@ -4566,11 +4566,11 @@ img { max-width: 100%; display: block; }
 .wheel-preview {
   text-align: center;
   font-size: 0.95rem;
-  font-weight: 700;
-  color: #222;
-  background: linear-gradient(135deg, #fff9e0 0%, #fff3c4 100%);
-  border: 2px solid #ffd700;
-  border-radius: 12px;
+  font-weight: 400;
+  color: #555;
+  background: transparent;
+  border: none;
+  border-radius: 0;
   padding: 0.75rem 1rem;
   margin-top: 0.75rem;
   white-space: nowrap;
@@ -4578,4 +4578,5 @@ img { max-width: 100%; display: block; }
 .wheel-preview strong {
   font-size: 1.15rem;
   font-weight: 900;
+  color: var(--green);
 }
