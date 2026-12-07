@@ -78,6 +78,7 @@ function openView(view) {
     renderExtrato("todos");
     renderApostas("aguardando");
   }
+  if (view === "bingo") bingoInit();
   if (view === "resultados") renderResultsLotteries();
   if (view === "roletinha") { initReels(); startWinnerTicker(); renderSlotsTabela(); updateSlotsGanha(); }
   if (view === "roleta-wheel") { initWheelGame(); startLiveCounter(); startWinnerTickerWheel(); }
@@ -1028,23 +1029,340 @@ function saveState() {
 
 // ============ BINGO ============
 
-let bingoQtyValue = 1;
-const bingoPrice = 0.20;
+const BINGO = {
+  price: 0.50,
+  interval: 5,
+  gameDuration: 150,
+  ballInterval: 10000,
+  totalBalls: 15,
+  maxNumber: 75,
+  minPlayers: 27,
+  qtyValue: 1,
+  myCards: [],
+  drawnBalls: [],
+  fakePlayers: [],
+  drawTimer: null,
+  gameTimer: null,
+  ballTimer: null,
+  isLive: false,
+  currentDrawId: 0,
+};
+
+const BINGO_NAMES = [
+  "Ana L.","Bruno S.","Carla M.","Diego R.","Elena P.","Fábio C.","Gabi T.",
+  "Hugo N.","Iris F.","João D.","Karen B.","Lucas A.","Maria G.","Neto V.",
+  "Oscar W.","Paula H.","Rafael K.","Sara J.","Thiago E.","Ursula Q.",
+  "Vitor O.","Wesley I.","Yara Z.","Amanda R.","Breno F.","Cintia S.",
+  "Daniel M.","Eduarda P.","Fernando L.","Giovanna C.","Henrique T.",
+  "Isabela N.","Juliana A.","Kleber D.","Larissa B.","Marcelo G.",
+  "Natália V.","Otávio H.","Priscila W.","Renato K.","Sabrina J.",
+  "Tânia E.","Ulisses Q.","Vanessa O.","William I.","Ximena Z.",
+  "Yasmin R.","Zélia F.","Emanuel P.","Lavínia B.","Yuri S."
+];
+
+function bingoGetNextDraw() {
+  const now = new Date();
+  const m = now.getMinutes();
+  const next = new Date(now);
+  next.setSeconds(0, 0);
+  const nextMin = Math.ceil((m + 1) / BINGO.interval) * BINGO.interval;
+  if (nextMin >= 60) {
+    next.setHours(next.getHours() + 1);
+    next.setMinutes(nextMin - 60);
+  } else {
+    next.setMinutes(nextMin);
+  }
+  return next;
+}
+
+function bingoGetDrawId(date) {
+  const base = new Date(date.getFullYear(), 0, 1);
+  const dayOfYear = Math.floor((date - base) / 86400000);
+  const slot = date.getHours() * 12 + Math.floor(date.getMinutes() / 5);
+  return dayOfYear * 288 + slot;
+}
+
+function bingoFormatTime(date) {
+  return String(date.getHours()).padStart(2, '0') + ':' + String(date.getMinutes()).padStart(2, '0');
+}
+
+function bingoGenerateCard() {
+  const nums = [];
+  for (let col = 0; col < 5; col++) {
+    const min = col * 15 + 1;
+    const max = col * 15 + 15;
+    const pool = [];
+    for (let n = min; n <= max; n++) pool.push(n);
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    nums.push(pool.slice(0, 3));
+  }
+  const card = [];
+  for (let row = 0; row < 3; row++) {
+    for (let col = 0; col < 5; col++) {
+      card.push(nums[col][row]);
+    }
+  }
+  return card;
+}
+
+function bingoGenerateFakePlayers() {
+  const count = BINGO.minPlayers + Math.floor(Math.random() * 8);
+  const shuffled = [...BINGO_NAMES].sort(() => Math.random() - 0.5);
+  const players = [];
+  for (let i = 0; i < count; i++) {
+    const name = shuffled[i % shuffled.length];
+    const id = String(BINGO.currentDrawId).slice(-3) + Math.random().toString(36).substring(2, 5).toUpperCase();
+    players.push({ name, id, card: bingoGenerateCard(), price: 20 });
+  }
+  return players;
+}
+
+function bingoInit() {
+  bingoUpdatePregame();
+  if (BINGO.drawTimer) clearInterval(BINGO.drawTimer);
+  BINGO.drawTimer = setInterval(bingoTick, 1000);
+}
+
+function bingoTick() {
+  const now = new Date();
+  const next = bingoGetNextDraw();
+  const diff = Math.max(0, Math.floor((next - now) / 1000));
+
+  if (BINGO.isLive) return;
+
+  if (diff <= 0) {
+    bingoStartGame(next);
+    return;
+  }
+
+  const mm = String(Math.floor(diff / 60)).padStart(2, '0');
+  const ss = String(diff % 60).padStart(2, '0');
+  const timerEl = document.getElementById("bingo-timer");
+  if (timerEl) timerEl.textContent = mm + ':' + ss;
+}
+
+function bingoUpdatePregame() {
+  const next = bingoGetNextDraw();
+  BINGO.currentDrawId = bingoGetDrawId(next);
+  const drawStr = '#' + String(BINGO.currentDrawId).padStart(5, '0');
+  const timeStr = 'Hoje às ' + bingoFormatTime(next);
+
+  const el = (id) => document.getElementById(id);
+  if (el("bingo-draw-date")) el("bingo-draw-date").textContent = timeStr;
+  if (el("bingo-draw-id")) el("bingo-draw-id").textContent = drawStr;
+  if (el("bingo-buy-date")) el("bingo-buy-date").textContent = timeStr;
+  if (el("bingo-buy-id")) el("bingo-buy-id").textContent = drawStr;
+
+  const totalPlayers = BINGO.minPlayers + Math.floor(Math.random() * 8);
+  const keno = totalPlayers * BINGO.price * 10;
+  if (el("bingo-prize-kuadra")) el("bingo-prize-kuadra").textContent = "R$ " + formatMoney(keno * 0.05);
+  if (el("bingo-prize-kina")) el("bingo-prize-kina").textContent = "R$ " + formatMoney(keno * 0.075);
+  if (el("bingo-prize-keno")) el("bingo-prize-keno").textContent = "R$ " + formatMoney(keno);
+  if (el("bingo-principal")) el("bingo-principal").textContent = "R$ " + formatMoney(keno);
+}
 
 function setBingoQty(qty) {
-  bingoQtyValue = qty;
+  BINGO.qtyValue = qty;
   document.getElementById("bingo-qty").textContent = qty;
-  document.getElementById("bingo-total").textContent = "R$ " + formatMoney(qty * bingoPrice);
+  document.getElementById("bingo-total").textContent = "R$ " + formatMoney(qty * BINGO.price);
   document.querySelectorAll(".bingo-chip").forEach(c => c.classList.remove("active"));
 }
 
 function changeBingoQty(delta) {
-  bingoQtyValue = Math.max(1, bingoQtyValue + delta);
-  document.getElementById("bingo-qty").textContent = bingoQtyValue;
-  document.getElementById("bingo-total").textContent = "R$ " + formatMoney(bingoQtyValue * bingoPrice);
+  BINGO.qtyValue = Math.max(1, BINGO.qtyValue + delta);
+  document.getElementById("bingo-qty").textContent = BINGO.qtyValue;
+  document.getElementById("bingo-total").textContent = "R$ " + formatMoney(BINGO.qtyValue * BINGO.price);
   document.querySelectorAll(".bingo-chip").forEach(c => {
-    c.classList.toggle("active", parseInt(c.textContent) === bingoQtyValue);
+    c.classList.toggle("active", parseInt(c.textContent) === BINGO.qtyValue);
   });
+}
+
+function compraBingoCartelas() {
+  const cost = BINGO.qtyValue * BINGO.price;
+  if (state.balance < cost) {
+    toast("Saldo insuficiente!", "error");
+    return;
+  }
+  state.balance -= cost;
+  updateBalance();
+
+  for (let i = 0; i < BINGO.qtyValue; i++) {
+    const id = String(BINGO.currentDrawId).slice(-3) + Math.random().toString(36).substring(2, 6).toUpperCase();
+    BINGO.myCards.push({ id, card: bingoGenerateCard(), drawId: BINGO.currentDrawId });
+  }
+  toast(BINGO.qtyValue + " cartela(s) comprada(s)!", "success");
+  bingoRenderMyCardsPre();
+}
+
+function bingoRenderMyCardsPre() {
+  const wrap = document.getElementById("bingo-my-cards-pre");
+  if (!wrap) return;
+  const cards = BINGO.myCards.filter(c => c.drawId === BINGO.currentDrawId);
+  if (cards.length === 0) { wrap.classList.add("hidden"); return; }
+  wrap.classList.remove("hidden");
+  wrap.innerHTML = '<div class="bingo-my-cards-title">Minhas Cartelas (' + cards.length + ')</div>';
+  cards.forEach(c => {
+    wrap.innerHTML += bingoRenderCardHTML(c, "Você", BINGO.price, []);
+  });
+}
+
+function bingoRenderCardHTML(cardObj, name, price, drawnBalls) {
+  let html = '<div class="bingo-card"><div class="bingo-card-header"><div><span class="bingo-card-name">' + name + '</span><br><span class="bingo-card-id">' + cardObj.id + '</span></div><span class="bingo-card-price">R$ ' + formatMoney(price) + '</span></div><div class="bingo-card-grid">';
+  cardObj.card.forEach(n => {
+    const hit = drawnBalls.includes(n);
+    html += '<div class="bingo-cell' + (hit ? ' hit' : '') + '">' + String(n).padStart(2, '0') + '</div>';
+  });
+  html += '</div></div>';
+  return html;
+}
+
+function bingoStartGame() {
+  BINGO.isLive = true;
+  BINGO.drawnBalls = [];
+  BINGO.fakePlayers = bingoGenerateFakePlayers();
+
+  const pregame = document.getElementById("bingo-pregame");
+  const live = document.getElementById("bingo-live");
+  if (pregame) pregame.classList.add("hidden");
+  if (live) live.classList.remove("hidden");
+
+  const el = (id) => document.getElementById(id);
+  const drawStr = '#' + String(BINGO.currentDrawId).padStart(5, '0');
+  if (el("bingo-live-draw-id")) el("bingo-live-draw-id").textContent = drawStr;
+  if (el("bingo-live-hora")) el("bingo-live-hora").textContent = bingoFormatTime(new Date());
+  if (el("bingo-live-ordem")) el("bingo-live-ordem").textContent = "0";
+  if (el("bingo-live-cartelas")) el("bingo-live-cartelas").textContent = String(BINGO.myCards.filter(c => c.drawId === BINGO.currentDrawId).length);
+  if (el("bingo-drawn-balls")) el("bingo-drawn-balls").innerHTML = "";
+  if (el("bingo-drawn-count")) el("bingo-drawn-count").textContent = "0";
+  if (el("bingo-drawn-new")) el("bingo-drawn-new").textContent = "+0";
+  if (el("bingo-current-ball")) el("bingo-current-ball").textContent = "--";
+  if (el("bingo-live-bar")) el("bingo-live-bar").style.width = "0%";
+
+  const myCards = BINGO.myCards.filter(c => c.drawId === BINGO.currentDrawId);
+  if (myCards.length > 0) {
+    if (el("bingo-no-cards")) el("bingo-no-cards").classList.add("hidden");
+    bingoRenderMyCardsLive();
+  } else {
+    if (el("bingo-no-cards")) el("bingo-no-cards").classList.remove("hidden");
+    const mlive = document.getElementById("bingo-my-cards-live");
+    if (mlive) { mlive.classList.add("hidden"); mlive.innerHTML = ""; }
+  }
+
+  bingoRenderPlayers();
+
+  const pool = [];
+  for (let i = 1; i <= BINGO.maxNumber; i++) pool.push(i);
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  const ballSequence = pool.slice(0, BINGO.totalBalls);
+
+  let ballIndex = 0;
+  BINGO.ballTimer = setInterval(() => {
+    if (ballIndex >= BINGO.totalBalls) {
+      clearInterval(BINGO.ballTimer);
+      bingoEndGame();
+      return;
+    }
+    const ball = ballSequence[ballIndex];
+    BINGO.drawnBalls.push(ball);
+    ballIndex++;
+
+    if (el("bingo-current-ball")) el("bingo-current-ball").textContent = String(ball).padStart(2, '0');
+    if (el("bingo-drawn-count")) el("bingo-drawn-count").textContent = String(BINGO.drawnBalls.length);
+    if (el("bingo-drawn-new")) el("bingo-drawn-new").textContent = "+1";
+    if (el("bingo-live-ordem")) el("bingo-live-ordem").textContent = String(ballIndex);
+    if (el("bingo-live-bar")) el("bingo-live-bar").style.width = (ballIndex / BINGO.totalBalls * 100) + "%";
+    if (el("bingo-live-sub")) el("bingo-live-sub").textContent = "Bola " + ballIndex + " de " + BINGO.totalBalls;
+
+    const ballsWrap = el("bingo-drawn-balls");
+    if (ballsWrap) {
+      ballsWrap.querySelectorAll('.latest').forEach(b => b.classList.remove('latest'));
+      const span = document.createElement("span");
+      span.className = "bingo-ball latest";
+      span.textContent = String(ball).padStart(2, '0');
+      ballsWrap.appendChild(span);
+    }
+
+    bingoRenderMyCardsLive();
+    bingoRenderPlayers();
+  }, BINGO.ballInterval);
+}
+
+function bingoRenderMyCardsLive() {
+  const wrap = document.getElementById("bingo-my-cards-live");
+  if (!wrap) return;
+  const cards = BINGO.myCards.filter(c => c.drawId === BINGO.currentDrawId);
+  if (cards.length === 0) { wrap.classList.add("hidden"); return; }
+  wrap.classList.remove("hidden");
+
+  cards.sort((a, b) => {
+    const hitsA = a.card.filter(n => BINGO.drawnBalls.includes(n)).length;
+    const hitsB = b.card.filter(n => BINGO.drawnBalls.includes(n)).length;
+    return hitsB - hitsA;
+  });
+
+  wrap.innerHTML = '<div class="bingo-my-cards-title">Minhas Cartelas (' + cards.length + ')</div>';
+  cards.forEach(c => {
+    wrap.innerHTML += bingoRenderCardHTML(c, "Você", BINGO.price, BINGO.drawnBalls);
+  });
+}
+
+function bingoRenderPlayers() {
+  const list = document.getElementById("bingo-players-list");
+  const title = document.getElementById("bingo-players-title");
+  if (!list) return;
+
+  const sorted = [...BINGO.fakePlayers].sort((a, b) => {
+    const hitsA = a.card.filter(n => BINGO.drawnBalls.includes(n)).length;
+    const hitsB = b.card.filter(n => BINGO.drawnBalls.includes(n)).length;
+    return hitsB - hitsA;
+  });
+
+  if (title) title.textContent = "Jogadores (" + sorted.length + ")";
+  list.innerHTML = "";
+  sorted.forEach(p => {
+    list.innerHTML += bingoRenderCardHTML(p, p.name, p.price, BINGO.drawnBalls);
+  });
+}
+
+function bingoEndGame() {
+  BINGO.isLive = false;
+  const el = (id) => document.getElementById(id);
+  if (el("bingo-live-sub")) el("bingo-live-sub").textContent = "Sorteio finalizado!";
+
+  const myCards = BINGO.myCards.filter(c => c.drawId === BINGO.currentDrawId);
+  myCards.forEach(c => {
+    const hits = c.card.filter(n => BINGO.drawnBalls.includes(n)).length;
+    if (hits >= 4) {
+      toast("Parabéns! Você acertou " + hits + " números!", "success");
+    }
+  });
+
+  BINGO.myCards = BINGO.myCards.filter(c => c.drawId !== BINGO.currentDrawId);
+
+  setTimeout(() => {
+    const pregame = document.getElementById("bingo-pregame");
+    const live = document.getElementById("bingo-live");
+    if (pregame) pregame.classList.remove("hidden");
+    if (live) live.classList.add("hidden");
+    bingoUpdatePregame();
+    bingoRenderMyCardsPre();
+  }, 8000);
+}
+
+function bingoGoBackToBuy() {
+  const pregame = document.getElementById("bingo-pregame");
+  const live = document.getElementById("bingo-live");
+  if (pregame) pregame.classList.remove("hidden");
+  if (live) live.classList.add("hidden");
+  BINGO.isLive = false;
+  if (BINGO.ballTimer) clearInterval(BINGO.ballTimer);
+  bingoUpdatePregame();
 }
 
 // ============ RASPADINHA ============

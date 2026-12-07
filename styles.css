@@ -2414,6 +2414,213 @@ img { max-width: 100%; display: block; }
   margin-top: 0.75rem;
 }
 
+/* Bingo Live Game */
+.bingo-live-header {
+  padding: 1.25rem 1rem 0.75rem;
+}
+.bingo-live-title {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #fff;
+  text-transform: uppercase;
+}
+.bingo-live-sub {
+  font-size: 0.8125rem;
+  color: rgba(255,255,255,0.6);
+  margin-top: 0.125rem;
+}
+.bingo-live-progress {
+  height: 4px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 2px;
+  margin-top: 0.75rem;
+  overflow: hidden;
+}
+.bingo-live-bar {
+  height: 100%;
+  background: #8BC34A;
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.5s ease;
+}
+.bingo-current-ball {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #fff;
+  color: #1a2e1a;
+  font-size: 2.25rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.5rem auto 1rem;
+  border: 5px solid #e74c3c;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+.bingo-live-info {
+  display: flex;
+  justify-content: space-around;
+  padding: 0.75rem 1rem;
+  background: rgba(255,255,255,0.06);
+  border-radius: 12px;
+  margin: 0 1rem;
+}
+.bingo-drawn-section {
+  padding: 1rem;
+}
+.bingo-drawn-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #8BC34A;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.bingo-drawn-balls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.bingo-ball {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bingo-ball.latest {
+  background: #e74c3c;
+  color: #fff;
+  animation: ballPop 0.4s ease;
+}
+@keyframes ballPop {
+  0% { transform: scale(0.5); opacity: 0; }
+  60% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.bingo-letters {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+}
+.bl {
+  width: 48px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 900;
+  color: #fff;
+}
+.bl-b { background: #e74c3c; }
+.bl-i { background: #f39c12; }
+.bl-n { background: #8BC34A; }
+.bl-g { background: #f1c40f; }
+.bl-o { background: #5dade2; }
+
+.bingo-no-cards {
+  text-align: center;
+  padding: 1rem;
+}
+.bingo-no-cards p {
+  color: rgba(255,255,255,0.6);
+  font-size: 0.875rem;
+  margin-bottom: 0.75rem;
+}
+.bingo-garantir-btn {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 14px;
+  background: var(--green);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+/* Bingo Cards */
+.bingo-my-cards {
+  padding: 0.75rem 1rem;
+}
+.bingo-my-cards-title {
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: #8BC34A;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.bingo-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.bingo-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+.bingo-card-name {
+  font-weight: 800;
+  font-size: 0.875rem;
+  color: #1a2e1a;
+}
+.bingo-card-id {
+  font-size: 0.75rem;
+  color: var(--fg-muted);
+}
+.bingo-card-price {
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: #e74c3c;
+}
+.bingo-card-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+.bingo-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: #f0f2f5;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #333;
+}
+.bingo-cell.hit {
+  background: var(--green);
+  color: #fff;
+}
+.bingo-cell.hit-new {
+  animation: ballPop 0.4s ease;
+}
+
+/* Players */
+.bingo-players-section {
+  padding: 0.75rem 1rem 2rem;
+}
+.bingo-players-title {
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
 /* ============ RASPADINHA ============ */
 
 .raspadinha-page {

@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=199">
+  <link rel="stylesheet" href="styles.css?v=200">
 </head>
 <body>
 
@@ -877,75 +877,108 @@
         <!-- ===== BINGO ===== -->
         <div id="view-bingo" class="hidden">
           <div class="bingo-page">
-            <div class="bingo-next-draw">
-              <div class="bingo-next-label">PRÓXIMO SORTEIO</div>
-              <div class="bingo-timer" id="bingo-timer">05:48</div>
-              <div class="bingo-draw-date" id="bingo-draw-date">Hoje às 22:44</div>
-            </div>
-
-            <div class="bingo-prizes">
-              <div class="bingo-prize-row">
-                <span class="bingo-prize-name">Kuadra</span>
-                <span class="bingo-prize-value">R$ 20,00</span>
+            <!-- PRE-GAME: Countdown + Buy -->
+            <div id="bingo-pregame">
+              <div class="bingo-next-draw">
+                <div class="bingo-next-label">PRÓXIMO SORTEIO</div>
+                <div class="bingo-timer" id="bingo-timer">--:--</div>
+                <div class="bingo-draw-date" id="bingo-draw-date"></div>
               </div>
-              <div class="bingo-prize-row">
-                <span class="bingo-prize-name">Kina</span>
-                <span class="bingo-prize-value">R$ 30,00</span>
-              </div>
-              <div class="bingo-prize-row">
-                <span class="bingo-prize-name">Keno</span>
-                <span class="bingo-prize-value">R$ 150,00</span>
-              </div>
-            </div>
-
-            <div class="bingo-info-row">
-              <div class="bingo-info-item">
-                <span class="bingo-info-label">SORTEIO</span>
-                <span class="bingo-info-value">#40144</span>
-              </div>
-              <div class="bingo-info-item">
-                <span class="bingo-info-label">PRINCIPAL</span>
-                <span class="bingo-info-value" style="color:var(--green)">R$ 150,00</span>
-              </div>
-              <div class="bingo-info-item">
-                <span class="bingo-info-label">CARTELA</span>
-                <span class="bingo-info-value">R$ 0,20</span>
-              </div>
-            </div>
-
-            <div class="bingo-buy-section">
-              <div class="bingo-buy-header">
-                <span class="bingo-buy-title">COMPRAR CARTELAS</span>
-              </div>
-              <div class="bingo-buy-sub">
-                <span>Hoje às 22:44</span>
-                <span class="bingo-draw-id">#40144</span>
-              </div>
-              <div class="bingo-qty-chips">
-                <button class="bingo-chip" onclick="setBingoQty(5)">5</button>
-                <button class="bingo-chip" onclick="setBingoQty(10)">10</button>
-                <button class="bingo-chip" onclick="setBingoQty(20)">20</button>
-                <button class="bingo-chip active" onclick="setBingoQty(30)">30</button>
-                <button class="bingo-chip" onclick="setBingoQty(40)">40</button>
-                <button class="bingo-chip" onclick="setBingoQty(50)">50</button>
-                <button class="bingo-chip" onclick="setBingoQty(100)">100</button>
-                <button class="bingo-chip" onclick="setBingoQty(200)">200</button>
-              </div>
-              <div class="bingo-buy-footer">
-                <div class="bingo-qty-control">
-                  <button class="bingo-qty-btn" onclick="changeBingoQty(-1)">−</button>
-                  <span class="bingo-qty-value" id="bingo-qty">1</span>
-                  <button class="bingo-qty-btn" onclick="changeBingoQty(1)">+</button>
+              <div class="bingo-prizes">
+                <div class="bingo-prize-row">
+                  <span class="bingo-prize-name">Kuadra</span>
+                  <span class="bingo-prize-value" id="bingo-prize-kuadra">R$ 20,00</span>
                 </div>
-                <div class="bingo-total">
-                  <span class="bingo-total-label">TOTAL</span>
-                  <span class="bingo-total-value" id="bingo-total">R$ 0,20</span>
+                <div class="bingo-prize-row">
+                  <span class="bingo-prize-name">Kina</span>
+                  <span class="bingo-prize-value" id="bingo-prize-kina">R$ 30,00</span>
                 </div>
-                <button class="bingo-comprar-btn" onclick="toast('Cartela comprada!','success')">
-                  🎱 COMPRAR
-                </button>
+                <div class="bingo-prize-row">
+                  <span class="bingo-prize-name">Keno</span>
+                  <span class="bingo-prize-value" id="bingo-prize-keno">R$ 400,00</span>
+                </div>
               </div>
-              <div class="bingo-price-note">R$ 0,20 por cartela</div>
+              <div class="bingo-info-row">
+                <div class="bingo-info-item">
+                  <span class="bingo-info-label">SORTEIO</span>
+                  <span class="bingo-info-value" id="bingo-draw-id">#00000</span>
+                </div>
+                <div class="bingo-info-item">
+                  <span class="bingo-info-label">PRINCIPAL</span>
+                  <span class="bingo-info-value" style="color:var(--green)" id="bingo-principal">R$ 400,00</span>
+                </div>
+                <div class="bingo-info-item">
+                  <span class="bingo-info-label">CARTELA</span>
+                  <span class="bingo-info-value">R$ 0,50</span>
+                </div>
+              </div>
+              <div class="bingo-buy-section">
+                <div class="bingo-buy-header">
+                  <span class="bingo-buy-title">COMPRAR CARTELAS</span>
+                </div>
+                <div class="bingo-buy-sub">
+                  <span id="bingo-buy-date">Hoje às --:--</span>
+                  <span class="bingo-draw-id" id="bingo-buy-id">#00000</span>
+                </div>
+                <div class="bingo-qty-chips">
+                  <button class="bingo-chip" onclick="setBingoQty(5)">5</button>
+                  <button class="bingo-chip" onclick="setBingoQty(10)">10</button>
+                  <button class="bingo-chip" onclick="setBingoQty(20)">20</button>
+                  <button class="bingo-chip" onclick="setBingoQty(25)">25</button>
+                  <button class="bingo-chip" onclick="setBingoQty(50)">50</button>
+                </div>
+                <div class="bingo-buy-footer">
+                  <div class="bingo-qty-control">
+                    <button class="bingo-qty-btn" onclick="changeBingoQty(-1)">−</button>
+                    <span class="bingo-qty-value" id="bingo-qty">1</span>
+                    <button class="bingo-qty-btn" onclick="changeBingoQty(1)">+</button>
+                  </div>
+                  <div class="bingo-total">
+                    <span class="bingo-total-label">TOTAL</span>
+                    <span class="bingo-total-value" id="bingo-total">R$ 0,50</span>
+                  </div>
+                  <button class="bingo-comprar-btn" onclick="compraBingoCartelas()">🎱 COMPRAR</button>
+                </div>
+                <div class="bingo-price-note">R$ 0,50 por cartela</div>
+              </div>
+              <!-- My cards (pre-game) -->
+              <div id="bingo-my-cards-pre" class="bingo-my-cards hidden"></div>
+            </div>
+
+            <!-- LIVE GAME -->
+            <div id="bingo-live" class="hidden">
+              <div class="bingo-live-header">
+                <div class="bingo-live-title">SORTEIO AO VIVO</div>
+                <div class="bingo-live-sub" id="bingo-live-sub">Revelando as bolas...</div>
+                <div class="bingo-live-progress"><div class="bingo-live-bar" id="bingo-live-bar"></div></div>
+              </div>
+              <div class="bingo-current-ball" id="bingo-current-ball">--</div>
+              <div class="bingo-live-info">
+                <div class="bingo-info-item"><span class="bingo-info-label">SORTEIO</span><span class="bingo-info-value" id="bingo-live-draw-id">#00000</span></div>
+                <div class="bingo-info-item"><span class="bingo-info-label">HORA</span><span class="bingo-info-value" id="bingo-live-hora">--:--</span></div>
+                <div class="bingo-info-item"><span class="bingo-info-label">ORDEM</span><span class="bingo-info-value" id="bingo-live-ordem">0</span></div>
+                <div class="bingo-info-item"><span class="bingo-info-label">CARTELAS</span><span class="bingo-info-value" id="bingo-live-cartelas">0</span></div>
+              </div>
+              <div class="bingo-drawn-section">
+                <div class="bingo-drawn-title">BOLAS SORTEADAS (<span id="bingo-drawn-count">0</span> · <span id="bingo-drawn-new">+0</span>)</div>
+                <div class="bingo-drawn-balls" id="bingo-drawn-balls"></div>
+              </div>
+              <!-- BINGO letters -->
+              <div class="bingo-letters">
+                <span class="bl bl-b">B</span><span class="bl bl-i">I</span><span class="bl bl-n">N</span><span class="bl bl-g">G</span><span class="bl bl-o">O</span>
+              </div>
+              <!-- No cards message -->
+              <div id="bingo-no-cards" class="bingo-no-cards">
+                <p>Você está só assistindo este sorteio.</p>
+                <button class="bingo-garantir-btn" onclick="bingoGoBackToBuy()">GARANTIR CARTELAS PARA O PRÓXIMO</button>
+              </div>
+              <!-- My cards (live) -->
+              <div id="bingo-my-cards-live" class="bingo-my-cards hidden"></div>
+              <!-- Other players -->
+              <div class="bingo-players-section">
+                <div class="bingo-players-title" id="bingo-players-title">Jogadores (0)</div>
+                <div id="bingo-players-list"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -1101,6 +1134,6 @@
 </div><!-- /app-viewport -->
 
 <script src="config.js?v=6"></script>
-<script src="app.js?v=92"></script>
+<script src="app.js?v=93"></script>
 </body>
 </html>
