@@ -4640,6 +4640,15 @@ img { max-width: 100%; display: block; }
   border-radius: 0;
   overflow: hidden;
 }
+.roletinha-logo-wrap {
+  text-align: center;
+  margin-bottom: 0.5rem;
+  padding: 0 0.75rem;
+}
+.roletinha-logo {
+  width: 60%;
+  max-width: 240px;
+}
 .roleta-wheel-game .wheel-step,
 .roleta-wheel-game .wheel-bet-section {
   padding-left: 0.75rem;
