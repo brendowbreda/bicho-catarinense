@@ -4547,8 +4547,6 @@ img { max-width: 100%; display: block; }
   margin-top: 0.75rem;
 }
 .wheel-preview strong {
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   font-weight: 900;
-  display: block;
-  margin-top: 0.15rem;
 }
