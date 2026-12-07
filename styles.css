@@ -29,7 +29,7 @@
   --card-blue: linear-gradient(145deg, #3A73C0 0%, #1E4A8A 100%);
   --radius: 14px;
   --radius-lg: 18px;
-  --shell-max: 28rem;
+  --shell-max: 100%;
   --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -4537,7 +4537,7 @@ img { max-width: 100%; display: block; }
 
 .wheel-preview {
   text-align: center;
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   font-weight: 700;
   color: #222;
   background: linear-gradient(135deg, #fff9e0 0%, #fff3c4 100%);
@@ -4545,8 +4545,9 @@ img { max-width: 100%; display: block; }
   border-radius: 12px;
   padding: 0.75rem 1rem;
   margin-top: 0.75rem;
+  white-space: nowrap;
 }
 .wheel-preview strong {
-  font-size: 1.3rem;
+  font-size: 1.15rem;
   font-weight: 900;
 }
