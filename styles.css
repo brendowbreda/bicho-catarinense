@@ -4537,7 +4537,18 @@ img { max-width: 100%; display: block; }
 
 .wheel-preview {
   text-align: center;
-  font-size: 0.875rem;
-  color: var(--fg-muted);
-  padding: 0.25rem 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #222;
+  background: linear-gradient(135deg, #fff9e0 0%, #fff3c4 100%);
+  border: 2px solid #ffd700;
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  margin-top: 0.75rem;
+}
+.wheel-preview strong {
+  font-size: 1.5rem;
+  font-weight: 900;
+  display: block;
+  margin-top: 0.15rem;
 }
