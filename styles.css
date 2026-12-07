@@ -2425,6 +2425,14 @@ img { max-width: 100%; display: block; }
   color: #fff;
   text-transform: uppercase;
 }
+.bingo-ao-vivo {
+  color: #e74c3c;
+  animation: aoVivoPulse 1s ease-in-out infinite;
+}
+@keyframes aoVivoPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
 .bingo-live-sub {
   font-size: 0.8125rem;
   color: rgba(255,255,255,0.6);

@@ -1033,7 +1033,7 @@ const BINGO = {
   price: 0.50,
   interval: 5,
   gameDuration: 150,
-  ballInterval: 10000,
+  ballInterval: 5000,
   totalBalls: 15,
   maxNumber: 75,
   minPlayers: 27,
