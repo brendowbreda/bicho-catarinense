@@ -2233,7 +2233,7 @@ function girarRoletaWheel() {
   const animals = APP_CONFIG.animals;
   const imageSlot = isGolden ? 0 : (winnerIdx + 1);
   const jitter = (Math.random() - 0.5) * sliceDeg * 0.5;
-  const targetAngle = 180 - sliceDeg * imageSlot - sliceDeg / 2 + jitter;
+  const targetAngle = 360 - sliceDeg * imageSlot - sliceDeg / 2 + jitter;
 
   const currentAngle = getWheelAngle(wheel);
   wheel.classList.remove('idle-spin');
