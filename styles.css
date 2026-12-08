@@ -4767,7 +4767,7 @@ img { max-width: 100%; display: block; }
 
 .roleta-pointer-top {
   position: absolute;
-  top: -2rem;
+  top: 0;
   left: 50%;
   transform: translateX(-50%);
   font-size: 2rem;
