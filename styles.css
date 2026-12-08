@@ -4815,7 +4815,7 @@ img { max-width: 100%; display: block; }
   transform: translateX(-50%) scale(0.95);
 }
 .roleta-wheel.wheel-image {
-  background: url('img/wheel-full.webp') center/cover no-repeat !important;
+  background: url('img/wheel-full.png') center/contain no-repeat !important;
   border: none;
 }
 #wheel-half-wrap .roleta-animal {
