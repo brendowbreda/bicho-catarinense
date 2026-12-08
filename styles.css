@@ -4778,7 +4778,7 @@ img { max-width: 100%; display: block; }
 }
 .roleta-wheel-clip-top {
   width: 100%;
-  height: 220px;
+  height: 340px;
   overflow: hidden;
   position: relative;
   margin-top: 1.5rem;
@@ -4787,7 +4787,7 @@ img { max-width: 100%; display: block; }
   position: absolute;
   width: 900px;
   height: 900px;
-  top: 36px;
+  top: 30px;
   left: 50%;
   margin-left: -450px;
   border-radius: 50%;
@@ -4797,10 +4797,11 @@ img { max-width: 100%; display: block; }
   position: relative;
   width: 100%;
   margin: 0 auto;
+  margin-bottom: 3rem;
 }
 #wheel-half-wrap .roleta-spin-img {
   position: absolute;
-  bottom: -50px;
+  bottom: -40px;
   left: 50%;
   transform: translateX(-50%);
   width: 150px;
