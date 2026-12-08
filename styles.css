@@ -4767,13 +4767,13 @@ img { max-width: 100%; display: block; }
 
 .roleta-pointer-top {
   position: absolute;
-  top: -10px;
+  top: -8px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 3.5rem;
+  font-size: 3rem;
   color: #ffd700;
   filter: drop-shadow(0 3px 8px rgba(0,0,0,0.5));
-  z-index: 10;
+  z-index: 20;
   line-height: 1;
 }
 .roleta-wheel-clip-top {
