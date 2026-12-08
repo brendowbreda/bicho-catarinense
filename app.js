@@ -67,6 +67,11 @@ function openView(view) {
     }
   }
 
+  if (state.currentView === "bingo" && view !== "bingo") {
+    if (BINGO.drawTimer) { clearInterval(BINGO.drawTimer); BINGO.drawTimer = null; }
+    if (BINGO.ballTimer) { clearInterval(BINGO.ballTimer); BINGO.ballTimer = null; }
+  }
+
   document.querySelectorAll("#app-content > div").forEach((v) => v.classList.add("hidden"));
   const el = document.getElementById(`view-${view}`);
   if (el) el.classList.remove("hidden");
@@ -1291,7 +1296,7 @@ function bingoStartGame() {
     BINGO.drawnBalls.push(ball);
     ballIndex++;
 
-    bingoSpeak(ball);
+    if (BINGO.myCards.some(c => c.drawId === BINGO.currentDrawId)) bingoSpeak(ball);
     if (el("bingo-current-ball")) el("bingo-current-ball").textContent = String(ball).padStart(2, '0');
     if (el("bingo-drawn-count")) el("bingo-drawn-count").textContent = String(BINGO.drawnBalls.length);
     if (el("bingo-drawn-new")) el("bingo-drawn-new").textContent = "+1";
