@@ -4767,10 +4767,10 @@ img { max-width: 100%; display: block; }
 
 .roleta-pointer-top {
   position: absolute;
-  top: -8px;
+  top: -5px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 3rem;
+  font-size: 2.5rem;
   color: #ffd700;
   filter: drop-shadow(0 3px 8px rgba(0,0,0,0.5));
   z-index: 20;
@@ -4787,7 +4787,7 @@ img { max-width: 100%; display: block; }
   position: absolute;
   width: 900px;
   height: 900px;
-  top: 5px;
+  top: -30px;
   left: 50%;
   margin-left: -450px;
   border-radius: 50%;
