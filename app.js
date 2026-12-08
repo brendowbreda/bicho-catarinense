@@ -1399,12 +1399,12 @@ function bingoEndGame() {
   const next = bingoGetNextDraw();
   const nextTime = bingoFormatTime(next);
 
-  const endHTML = '<div class="bingo-end-trophy">🏆</div>' +
-    '<div class="bingo-end-title">SORTEIO ENCERRADO</div>' +
+  const endHTML = '<div class="bingo-end-title">SORTEIO ENCERRADO</div>' +
     '<div class="bingo-end-category"><div class="bingo-end-cat-title">KENO · ' + kenoWinners.length + ' GANHADOR' + (kenoWinners.length > 1 ? 'ES' : '') + ' · PRÊMIO CHEIO PARA CADA UM</div>' + renderWinners(kenoWinners, '500,00') + '</div>' +
     '<div class="bingo-end-category"><div class="bingo-end-cat-title">KUADRA · ' + kuadraWinners.length + ' GANHADOR · PRÊMIO CHEIO PARA CADA UM</div>' + renderWinners(kuadraWinners, '20,00') + '</div>' +
     '<div class="bingo-end-category"><div class="bingo-end-cat-title">KINA · ' + kinaWinners.length + ' GANHADOR · PRÊMIO CHEIO PARA CADA UM</div>' + renderWinners(kinaWinners, '50,00') + '</div>' +
-    '<div class="bingo-end-next">Próximo sorteio: Hoje às ' + nextTime + '</div>';
+    '<div class="bingo-end-next">Próximo sorteio: Hoje às ' + nextTime + '</div>' +
+    '<button class="bingo-end-close-btn" onclick="bingoCloseEndScreen()">FECHAR</button>';
 
   if (el("bingo-live-sub")) el("bingo-live-sub").textContent = "Sorteio finalizado!";
   if (el("bingo-current-ball")) el("bingo-current-ball").classList.add("hidden");
@@ -1422,21 +1422,23 @@ function bingoEndGame() {
     endScreen.classList.remove("hidden");
   }
 
-  setTimeout(() => {
-    if (endScreen) { endScreen.classList.add("hidden"); endScreen.innerHTML = ""; }
-    if (el("bingo-current-ball")) el("bingo-current-ball").classList.remove("hidden");
-    document.querySelector('.bingo-live-info')?.classList.remove('hidden');
-    document.querySelector('.bingo-drawn-section')?.classList.remove('hidden');
-    document.querySelector('.bingo-players-section')?.classList.remove('hidden');
-    document.querySelector('.bingo-live-header')?.classList.remove('hidden');
+}
 
-    const pregame = document.getElementById("bingo-pregame");
-    const live = document.getElementById("bingo-live");
-    if (pregame) pregame.classList.remove("hidden");
-    if (live) live.classList.add("hidden");
-    bingoUpdatePregame();
-    bingoRenderMyCardsPre();
-  }, 12000);
+function bingoCloseEndScreen() {
+  const endScreen = el("bingo-end-screen");
+  if (endScreen) { endScreen.classList.add("hidden"); endScreen.innerHTML = ""; }
+  if (el("bingo-current-ball")) el("bingo-current-ball").classList.remove("hidden");
+  document.querySelector('.bingo-live-info')?.classList.remove('hidden');
+  document.querySelector('.bingo-drawn-section')?.classList.remove('hidden');
+  document.querySelector('.bingo-players-section')?.classList.remove('hidden');
+  document.querySelector('.bingo-live-header')?.classList.remove('hidden');
+
+  const pregame = document.getElementById("bingo-pregame");
+  const live = document.getElementById("bingo-live");
+  if (pregame) pregame.classList.remove("hidden");
+  if (live) live.classList.add("hidden");
+  bingoUpdatePregame();
+  bingoRenderMyCardsPre();
 }
 
 function bingoGoBackToBuy() {
