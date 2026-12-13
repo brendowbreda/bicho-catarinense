@@ -4659,7 +4659,7 @@ img { max-width: 100%; display: block; }
   background: transparent;
   padding: 1rem 0 3.5rem;
   border-radius: 0;
-  overflow: hidden;
+  overflow: visible;
 }
 .roletinha-logo-wrap {
   display: flex;
