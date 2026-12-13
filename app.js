@@ -2140,8 +2140,31 @@ function initWheelGame() {
   const wrap = document.getElementById('wheel-selector-wrap');
   if (wrap) initWheelSelectorScroll(wrap, selector, animals);
 
-  wheel.innerHTML = '';
-  wheel.classList.add('wheel-image');
+  const halfSlice = sliceDeg / 2;
+  let gradientStops = [];
+  for (let i = 0; i < totalSlots; i++) {
+    const isGolden = i === totalSlots - 1;
+    const bg = isGolden ? '#ffd700' : (i % 2 === 0 ? '#5b2d8e' : '#7b3fb8');
+    const a1 = sliceDeg * i;
+    const a2 = sliceDeg * (i + 1);
+    gradientStops.push(`${bg} ${a1}deg, ${bg} ${a2}deg`);
+  }
+  wheel.style.background = `conic-gradient(from -${halfSlice}deg, ${gradientStops.join(', ')})`;
+
+  let wheelHtml = '';
+  for (let i = 0; i < totalSlots; i++) {
+    const angle = sliceDeg * i;
+    const isGolden = i === totalSlots - 1;
+    if (!isGolden && i < animals.length) {
+      wheelHtml += `<div class="roleta-animal" style="transform:rotate(${angle}deg) translateY(-390px)"><img src="${animals[i].img}" alt="${animals[i].name}"></div>`;
+    } else if (isGolden) {
+      wheelHtml += `<div class="roleta-animal roleta-golden" style="transform:rotate(${angle}deg) translateY(-390px)"><span>100x</span></div>`;
+    }
+    const dotAngle = angle + halfSlice;
+    wheelHtml += `<div class="roleta-dot" style="transform:rotate(${dotAngle}deg) translateY(-430px)"></div>`;
+  }
+  wheel.innerHTML = wheelHtml;
+  wheel.classList.remove('wheel-image');
   wheel.classList.add('idle-spin');
 
   updateLiveCount();
