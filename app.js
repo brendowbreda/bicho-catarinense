@@ -2140,7 +2140,6 @@ function initWheelGame() {
   const wrap = document.getElementById('wheel-selector-wrap');
   if (wrap) initWheelSelectorScroll(wrap, selector, animals);
 
-  wheel.style.background = 'none';
   wheel.innerHTML = '';
   wheel.classList.add('wheel-image');
   wheel.classList.add('idle-spin');
