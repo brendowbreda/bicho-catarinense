@@ -3885,10 +3885,10 @@ img { max-width: 100%; display: block; }
 
 .roleta-animal {
   position: absolute;
-  width: 70px;
-  height: 70px;
-  left: calc(50% - 35px);
-  top: calc(50% - 35px);
+  width: 90px;
+  height: 90px;
+  left: calc(50% - 45px);
+  top: calc(50% - 45px);
 }
 
 .roleta-animal img {
@@ -4820,10 +4820,10 @@ img { max-width: 100%; display: block; }
   border: none;
 }
 #wheel-half-wrap .roleta-animal {
-  width: 70px;
-  height: 70px;
-  left: calc(50% - 35px);
-  top: calc(50% - 35px);
+  width: 90px;
+  height: 90px;
+  left: calc(50% - 45px);
+  top: calc(50% - 45px);
 }
 
 .wheel-bet-section {
