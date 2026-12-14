@@ -2046,7 +2046,8 @@ function girarRoleta() {
   const winnerIdx = Math.floor(Math.random() * totalSlots);
   const isGolden = winnerIdx === totalSlots - 1;
   const animals = APP_CONFIG.animals;
-  const targetAngle = -(sliceDeg * winnerIdx);
+  const jitter = (Math.random() - 0.5) * sliceDeg * 0.2;
+  const targetAngle = -(sliceDeg * winnerIdx + sliceDeg / 2) + jitter;
 
   const currentAngle = getWheelAngle(wheel);
   wheel.classList.remove('idle-spin');
@@ -2054,7 +2055,7 @@ function girarRoleta() {
   wheel.style.transform = `rotate(${currentAngle}deg)`;
 
   const spins = 5 + Math.floor(Math.random() * 3);
-  const finalRotation = currentAngle + spins * 360 + (targetAngle - currentAngle % 360);
+  const finalRotation = currentAngle + spins * 360 + (targetAngle - (currentAngle % 360));
 
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
@@ -2254,7 +2255,7 @@ function girarRoletaWheel() {
   const isGolden = winnerIdx === totalSlots - 1;
   const animals = APP_CONFIG.animals;
   const imageSlot = isGolden ? 0 : (winnerIdx + 1);
-  const jitter = (Math.random() - 0.5) * sliceDeg * 0.5;
+  const jitter = (Math.random() - 0.5) * sliceDeg * 0.2;
   const targetAngle = 360 - sliceDeg * imageSlot - sliceDeg / 2 + jitter;
 
   const currentAngle = getWheelAngle(wheel);
