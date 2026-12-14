@@ -1584,12 +1584,21 @@ img { max-width: 100%; display: block; }
   width: 100%;
   display: block;
   border-radius: 50%;
+  animation: btnPulseGlow 1.5s ease-in-out infinite;
+}
+@keyframes btnPulseGlow {
+  0%, 100% { filter: brightness(1); transform: scale(1); }
+  50% { filter: brightness(1.3); transform: scale(1.08); }
 }
 .slot-circle-btn:active {
   transform: scale(0.9);
 }
+.slot-circle-btn:active img {
+  animation: none;
+}
 .slot-circle-btn.selected img {
   box-shadow: 0 0 0 3px #fff, 0 0 12px rgba(0,0,0,0.4);
+  animation: none;
 }
 .slot-como-jogar {
   margin: 0.5rem 1rem 1.5rem;
